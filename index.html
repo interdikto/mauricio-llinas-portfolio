@@ -90,6 +90,16 @@
     .menu-btn span::before { position:absolute; top:-5px; } .menu-btn span::after { position:absolute; top:5px; }
     @media (max-width: 800px) { .nav-links { display: none; } .menu-btn { display: inline-flex; } }
 
+    /* Selector de idioma */
+    .lang-switch { display: flex; align-items: center; gap: .35rem; font-size: .72rem; font-weight: 700; letter-spacing: .1em; }
+    .lang-switch button { background: none; border: 0; color: var(--grey-2); cursor: pointer; padding: .2rem; font: inherit; letter-spacing: inherit; }
+    .lang-switch button.active { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    .lang-switch span { color: var(--line-soft); }
+    .lang-switch.ov { margin-top: 1.4rem; }
+    .lang-switch.ov button { color: rgba(255,255,255,.5); }
+    .lang-switch.ov button.active { color: #fff; }
+    .lang-switch.ov span { color: rgba(255,255,255,.25); }
+
     /* Overlay menú móvil */
     .overlay { position: fixed; inset: 0; z-index: 60; background: var(--ink); color: #fff; transform: translateY(-100%); transition: transform .5s cubic-bezier(.7,0,.2,1); display: flex; flex-direction: column; padding: 1.5rem var(--gutter) 2.5rem; }
     .overlay.open { transform: none; }
@@ -350,12 +360,13 @@
     <div class="nav-inner">
       <a href="#top" class="nav-name">Mauricio <span>Llinás</span></a>
       <div class="nav-links">
-        <a href="#sobre">Sobre mí</a>
-        <a href="#proyectos">Proyectos</a>
-        <a href="#experiencia">Experiencia</a>
-        <a href="#contacto">Contacto</a>
+        <a href="#sobre" data-i18n="navAbout">Sobre mí</a>
+        <a href="#proyectos" data-i18n="navProjects">Proyectos</a>
+        <a href="#experiencia" data-i18n="navExperience">Experiencia</a>
+        <a href="#contacto" data-i18n="navContact">Contacto</a>
+        <div class="lang-switch" id="langSwitch"><button type="button" data-lang="es">ES</button><span>/</span><button type="button" data-lang="en">EN</button></div>
       </div>
-      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú"><span></span></button>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" data-i18n-aria="menuOpen"><span></span></button>
     </div>
   </nav>
 
@@ -363,14 +374,15 @@
   <div class="overlay" id="overlay">
     <div class="ov-top">
       <div class="nav-name">Mauricio <span>Llinás</span></div>
-      <button class="ov-close" id="ovClose" aria-label="Cerrar menú">✕</button>
+      <button class="ov-close" id="ovClose" aria-label="Cerrar menú" data-i18n-aria="menuClose">✕</button>
     </div>
     <div class="ov-links">
-      <a href="#sobre"><span class="t">Sobre mí</span><span class="n">[01]</span></a>
-      <a href="#proyectos"><span class="t">Proyectos</span><span class="n">[02]</span></a>
-      <a href="#experiencia"><span class="t">Experiencia</span><span class="n">[03]</span></a>
-      <a href="#contacto"><span class="t">Contacto</span><span class="n">[04]</span></a>
+      <a href="#sobre"><span class="t" data-i18n="navAbout">Sobre mí</span><span class="n">[01]</span></a>
+      <a href="#proyectos"><span class="t" data-i18n="navProjects">Proyectos</span><span class="n">[02]</span></a>
+      <a href="#experiencia"><span class="t" data-i18n="navExperience">Experiencia</span><span class="n">[03]</span></a>
+      <a href="#contacto"><span class="t" data-i18n="navContact">Contacto</span><span class="n">[04]</span></a>
     </div>
+    <div class="lang-switch ov" id="langSwitchMobile"><button type="button" data-lang="es">ES</button><span>/</span><button type="button" data-lang="en">EN</button></div>
     <div class="ov-foot">mauroll@gmail.com — +56 9 3693 5575</div>
   </div>
 
@@ -378,26 +390,26 @@
   <header class="hero" id="top">
     <div class="wrap hero-main">
       <div class="hero-top">
-        <div class="lbl">Diseñador UX/UI — Santiago, Chile</div>
-        <div class="lbl muted">Disponible para nuevos proyectos —</div>
+        <div class="lbl" data-i18n="heroRole">Diseñador UX/UI — Santiago, Chile</div>
+        <div class="lbl muted" data-i18n="heroAvailable">Disponible para nuevos proyectos —</div>
       </div>
-      <h1 class="reveal">Diseño de productos digitales <span class="g">para las personas y el negocio.</span></h1>
+      <h1 class="reveal" data-i18n="heroTitle">Diseño de productos digitales <span class="g">para las personas y el negocio.</span></h1>
       <div class="hero-bottom">
-        <p class="hero-desc reveal"><strong>Diseñador UX/UI Senior</strong> especializado en ERP, CRM y HCM. Experiencia simplificando datos e información para crear productos claros y usables.</p>
-        <a href="#contacto" class="pill reveal">Conversemos <span class="arw">→</span></a>
+        <p class="hero-desc reveal" data-i18n="heroDesc"><strong>Diseñador UX/UI Senior</strong> especializado en ERP, CRM y HCM. Experiencia simplificando datos e información para crear productos claros y usables.</p>
+        <a href="#contacto" class="pill reveal" data-i18n="heroCta">Conversemos <span class="arw">→</span></a>
       </div>
     </div>
     <div class="band-strip">
       <div class="wrap band-row">
-        <div class="band-portrait"><img src="foto-cv.jpg" alt="Retrato de Mauricio Llinás" /></div>
+        <div class="band-portrait"><img src="foto-cv.jpg" alt="Retrato de Mauricio Llinás" data-i18n-alt="portraitAlt" /></div>
         <div class="band-copy">
-          <div class="lbl k">Especialidad —</div>
-          <p class="bq">Visualización de información ERP, CRM, HCM y <span class="g">rediseños Legacy.</span></p>
+          <div class="lbl k" data-i18n="specialtyLabel">Especialidad —</div>
+          <p class="bq" data-i18n="specialtyText">Visualización de información ERP, CRM, HCM y <span class="g">rediseños Legacy.</span></p>
         </div>
         <div class="band-stats">
-          <div><div class="n">21</div><div class="l">Años</div></div>
-          <div><div class="n">B2B</div><div class="l">Software gestión</div></div>
-          <div><div class="n">IxDF</div><div class="l">Certificado</div></div>
+          <div><div class="n">21</div><div class="l" data-i18n="statYears">Años</div></div>
+          <div><div class="n">B2B</div><div class="l" data-i18n="statSoftware">Software gestión</div></div>
+          <div><div class="n">IxDF</div><div class="l" data-i18n="statCert">Certificado</div></div>
         </div>
       </div>
     </div>
@@ -407,19 +419,19 @@
   <section id="sobre">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2 class="anton">Sobre mí</h2>
-        <div class="meta"><div class="num">[01]</div><div class="lbl muted">Perfil</div></div>
+        <h2 class="anton" data-i18n="navAbout">Sobre mí</h2>
+        <div class="meta"><div class="num">[01]</div><div class="lbl muted" data-i18n="secProfile">Perfil</div></div>
       </div>
       <div class="about">
         <div class="reveal">
-          <p class="big">Diseño de software B2B <span class="g">usable y claro.</span></p>
+          <p class="big" data-i18n="aboutBig">Diseño de software B2B <span class="g">usable y claro.</span></p>
         </div>
         <div class="reveal">
-          <p>Soy diseñador UX/UI con <strong>más de dos décadas</strong> de experiencia diseñando contenido y productos digitales para empresas.</p>
-          <p>Mi carrera se ha desarrollado principalmente en <strong>Softland</strong>, donde llegué en 2005 como diseñador gráfico y web, trabajando en las interfaces de productos ERP y de Recursos Humanos, en una época en que el rol de UX todavía no formaba parte de la organización.</p>
-          <p>A partir de 2019 comencé a incorporar research, diseño centrado en las personas y metodología UX a mi trabajo, asumiendo formalmente el rol de <strong>diseñador UX/UI</strong> en la compañía y participando en la evolución de productos complejos, sistemas escalables y dashboards orientados a datos.</p>
-          <p>Mi experiencia combina productos B2B, ERP, HCM y SaaS, con foco siempre en hacer más comprensibles los sistemas complejos y ayudar a las personas a trabajar de manera más clara y productiva.</p>
-          <p>He obtenido certificaciones de la <strong>Interaction Design Foundation (IxDF)</strong> en UX/UI, diseño de interacción y gestión de UX.</p>
+          <p data-i18n="about1">Soy diseñador UX/UI con <strong>más de dos décadas</strong> de experiencia diseñando contenido y productos digitales para empresas.</p>
+          <p data-i18n="about2">Mi carrera se ha desarrollado principalmente en <strong>Softland</strong>, donde llegué en 2005 como diseñador gráfico y web, trabajando en las interfaces de productos ERP y de Recursos Humanos, en una época en que el rol de UX todavía no formaba parte de la organización.</p>
+          <p data-i18n="about3">A partir de 2019 comencé a incorporar research, diseño centrado en las personas y metodología UX a mi trabajo, asumiendo formalmente el rol de <strong>diseñador UX/UI</strong> en la compañía y participando en la evolución de productos complejos, sistemas escalables y dashboards orientados a datos.</p>
+          <p data-i18n="about4">Mi experiencia combina productos B2B, ERP, HCM y SaaS, con foco siempre en hacer más comprensibles los sistemas complejos y ayudar a las personas a trabajar de manera más clara y productiva.</p>
+          <p data-i18n="about5">He obtenido certificaciones de la <strong>Interaction Design Foundation (IxDF)</strong> en UX/UI, diseño de interacción y gestión de UX.</p>
         </div>
       </div>
     </div>
@@ -429,106 +441,106 @@
   <section id="proyectos" style="border-top:1px solid var(--line-soft);">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2 class="anton">Proyectos</h2>
-        <div class="meta"><div class="num">[02]</div><div class="lbl muted">Trabajo seleccionado</div></div>
+        <h2 class="anton" data-i18n="navProjects">Proyectos</h2>
+        <div class="meta"><div class="num">[02]</div><div class="lbl muted" data-i18n="secSelected">Trabajo seleccionado</div></div>
       </div>
 
       <!-- Proyecto 01 — real -->
       <article class="pj reveal">
         <div class="pj-kicker">
-          <div class="lbl muted">Proyecto 01</div>
-          <div class="st">En producción</div>
+          <div class="lbl muted" data-i18n="p1Label">Proyecto 01</div>
+          <div class="st" data-i18n="statusProd">En producción</div>
         </div>
-        <h3>Aprobación de Notas de Venta</h3>
-        <p class="pj-sub">Del módulo legacy de escritorio a una experiencia móvil dentro del CRM de Softland. La mejora más solicitada por los clientes, diseñada de punta a punta.</p>
+        <h3 data-i18n="p1Title">Aprobación de Notas de Venta</h3>
+        <p class="pj-sub" data-i18n="p1Sub">Del módulo legacy de escritorio a una experiencia móvil dentro del CRM de Softland. La mejora más solicitada por los clientes, diseñada de punta a punta.</p>
 
         <div class="pj-meta">
-          <div><div class="l">Rol</div><div class="v">Diseñador UX/UI<br />Líder de decisiones de diseño</div></div>
-          <div><div class="l">Producto</div><div class="v">Softland CRM<br />App Mobile</div></div>
-          <div><div class="l">Alcance</div><div class="v">Research · UX · UI<br />Prototipo</div></div>
-          <div><div class="l">Estado</div><div class="v">En producción</div></div>
+          <div><div class="l" data-i18n="metaRole">Rol</div><div class="v" data-i18n="p1RoleV">Diseñador UX/UI<br />Líder de decisiones de diseño</div></div>
+          <div><div class="l" data-i18n="metaProduct">Producto</div><div class="v" data-i18n="p1ProductV">Softland CRM<br />App Mobile</div></div>
+          <div><div class="l" data-i18n="metaScope">Alcance</div><div class="v" data-i18n="p1ScopeV">Research · UX · UI<br />Prototipo</div></div>
+          <div><div class="l" data-i18n="metaStatus">Estado</div><div class="v" data-i18n="statusProd">En producción</div></div>
         </div>
 
         <div class="pj-story">
-          <div class="b"><div class="l"><span class="i">01</span><h4>El problema</h4></div><p>Aprobar notas de venta obligaba a estar frente al PC, en un módulo de escritorio <strong>denso y lento</strong>: tablas apretadas, scroll horizontal y aprobación una por una. En una encuesta a clientes, llevar esta función al móvil fue la <strong>mejora #1 solicitada</strong> — el CRM mobile de Softland ya existía, pero no incluía este módulo clave.</p></div>
-          <div class="b"><div class="l"><span class="i">02</span><h4>El proceso</h4></div><p>Diseñé el módulo de punta a punta, <strong>como líder a cargo de las decisiones de diseño</strong>, a partir del research de mejora del producto. Ordené la arquitectura móvil en torno a una pregunta: <strong>qué necesita ver el aprobador para decidir, y en qué orden.</strong> De ahí nacieron la aprobación múltiple, el estado de crédito en contexto y el detalle de la nota en pestañas.</p></div>
-          <div class="b"><div class="l"><span class="i">03</span><h4>El resultado</h4></div><p>Hoy está <strong>desarrollado y en producción</strong> dentro del CRM Mobile de Softland. Respondió directamente a la mejora más pedida por los clientes y tuvo <strong>muy buena adopción y uso frecuente</strong>.</p></div>
+          <div class="b"><div class="l"><span class="i">01</span><h4 data-i18n="storyProblem">El problema</h4></div><p data-i18n="p1Problem">Aprobar notas de venta obligaba a estar frente al PC, en un módulo de escritorio <strong>denso y lento</strong>: tablas apretadas, scroll horizontal y aprobación una por una. En una encuesta a clientes, llevar esta función al móvil fue la <strong>mejora #1 solicitada</strong> — el CRM mobile de Softland ya existía, pero no incluía este módulo clave.</p></div>
+          <div class="b"><div class="l"><span class="i">02</span><h4 data-i18n="storyProcess">El proceso</h4></div><p data-i18n="p1Process">Diseñé el módulo de punta a punta, <strong>como líder a cargo de las decisiones de diseño</strong>, a partir del research de mejora del producto. Ordené la arquitectura móvil en torno a una pregunta: <strong>qué necesita ver el aprobador para decidir, y en qué orden.</strong> De ahí nacieron la aprobación múltiple, el estado de crédito en contexto y el detalle de la nota en pestañas.</p></div>
+          <div class="b"><div class="l"><span class="i">03</span><h4 data-i18n="storyResult">El resultado</h4></div><p data-i18n="p1Result">Hoy está <strong>desarrollado y en producción</strong> dentro del CRM Mobile de Softland. Respondió directamente a la mejora más pedida por los clientes y tuvo <strong>muy buena adopción y uso frecuente</strong>.</p></div>
         </div>
 
         <!-- Teaser: 3 mockups pequeños → modal con el caso completo -->
         <div class="pj-preview">
-          <button class="thumb" data-open-case="case-notas" aria-label="Ver caso completo"><div class="device device-sm"><img src="assets/proyecto-notas-venta/mobile-lista.png" alt="Lista de aprobación móvil" loading="lazy" /></div></button>
-          <button class="thumb" data-open-case="case-notas" aria-label="Ver caso completo"><div class="device device-sm"><img src="assets/proyecto-notas-venta/mobile-estado-credito.png" alt="Estado de crédito del cliente" loading="lazy" /></div></button>
+          <button class="thumb" data-open-case="case-notas" aria-label="Ver caso completo" data-i18n-aria="viewCaseLabel"><div class="device device-sm"><img src="assets/proyecto-notas-venta/mobile-lista.png" alt="Lista de aprobación móvil" data-i18n-alt="p1Alt1" loading="lazy" /></div></button>
+          <button class="thumb" data-open-case="case-notas" aria-label="Ver caso completo" data-i18n-aria="viewCaseLabel"><div class="device device-sm"><img src="assets/proyecto-notas-venta/mobile-estado-credito.png" alt="Estado de crédito del cliente" data-i18n-alt="p1Alt2" loading="lazy" /></div></button>
         </div>
-        <button class="pj-cta" data-open-case="case-notas">Ver caso completo <span>→</span></button>
+        <button class="pj-cta" data-open-case="case-notas" data-i18n="viewCaseCta">Ver caso completo <span>→</span></button>
       </article>
 
       <!-- Proyecto 02 — real -->
       <article class="pj reveal" style="margin-top: clamp(3rem,6vw,4.5rem);">
         <div class="pj-kicker">
-          <div class="lbl muted">Proyecto 02</div>
-          <div class="st">En desarrollo</div>
+          <div class="lbl muted" data-i18n="p2Label">Proyecto 02</div>
+          <div class="st" data-i18n="statusDev">En desarrollo</div>
         </div>
-        <h3>GDL — Gestión Documental &amp; Selección</h3>
-        <p class="pj-sub">Un sistema HCM diseñado desde cero para dar orden, trazabilidad y control a todo el ciclo de vida documental del colaborador — y al proceso de selección de talento.</p>
+        <h3 data-i18n="p2Title">GDL — Gestión Documental &amp; Selección</h3>
+        <p class="pj-sub" data-i18n="p2Sub">Un sistema HCM diseñado desde cero para dar orden, trazabilidad y control a todo el ciclo de vida documental del colaborador — y al proceso de selección de talento.</p>
 
         <div class="pj-meta">
-          <div><div class="l">Rol</div><div class="v">Diseñador UX/UI líder<br />(equipo de 3 diseñadores)</div></div>
-          <div><div class="l">Producto</div><div class="v">Plataforma HCM<br />empresarial</div></div>
-          <div><div class="l">Alcance</div><div class="v">Research · UX · UI<br />Design System</div></div>
-          <div><div class="l">Estado</div><div class="v">En desarrollo</div></div>
+          <div><div class="l" data-i18n="metaRole">Rol</div><div class="v" data-i18n="p2RoleV">Diseñador UX/UI líder<br />(equipo de 3 diseñadores)</div></div>
+          <div><div class="l" data-i18n="metaProduct">Producto</div><div class="v" data-i18n="p2ProductV">Plataforma HCM<br />empresarial</div></div>
+          <div><div class="l" data-i18n="metaScope">Alcance</div><div class="v" data-i18n="p2ScopeV">Research · UX · UI<br />Design System</div></div>
+          <div><div class="l" data-i18n="metaStatus">Estado</div><div class="v" data-i18n="statusDev">En desarrollo</div></div>
         </div>
 
         <div class="pj-story">
-          <div class="b"><div class="l"><span class="i">01</span><h4>El problema</h4></div><p>El ciclo de vida documental de cada colaborador —desde la contratación hasta la desvinculación— vivía <strong>disperso, sin trazabilidad ni control real</strong>. Faltaba orden, accesibilidad y, sobre todo, <strong>auditoría de cada etapa</strong> para cumplir estándares y certificaciones cada vez más exigentes.</p></div>
-          <div class="b"><div class="l"><span class="i">02</span><h4>El proceso</h4></div><p>Lideré el diseño de estos dos módulos dentro de un equipo HCM de <strong>3 diseñadores</strong>, con apoyo de un equipo ampliado de 4 personas en <strong>sprints diarios entre Colombia, España y Chile</strong>, bajo dirección de diseño corporativa. Cada flujo se validó directamente con <strong>RRHH de los tres países</strong>.</p></div>
-          <div class="b"><div class="l"><span class="i">03</span><h4>El resultado</h4></div><p>Un modelo de <strong>4 etapas</strong> (Contratación, Onboarding, Vida Laboral, Desvinculación) que ordena todo el ciclo documental, con auditoría y trazabilidad completa — y un <strong>pipeline de selección tipo kanban</strong> que profesionaliza el reclutamiento. Validado con RRHH de Colombia, España y Chile.</p></div>
+          <div class="b"><div class="l"><span class="i">01</span><h4 data-i18n="storyProblem">El problema</h4></div><p data-i18n="p2Problem">El ciclo de vida documental de cada colaborador —desde la contratación hasta la desvinculación— vivía <strong>disperso, sin trazabilidad ni control real</strong>. Faltaba orden, accesibilidad y, sobre todo, <strong>auditoría de cada etapa</strong> para cumplir estándares y certificaciones cada vez más exigentes.</p></div>
+          <div class="b"><div class="l"><span class="i">02</span><h4 data-i18n="storyProcess">El proceso</h4></div><p data-i18n="p2Process">Lideré el diseño de estos dos módulos dentro de un equipo HCM de <strong>3 diseñadores</strong>, con apoyo de un equipo ampliado de 4 personas en <strong>sprints diarios entre Colombia, España y Chile</strong>, bajo dirección de diseño corporativa. Cada flujo se validó directamente con <strong>RRHH de los tres países</strong>.</p></div>
+          <div class="b"><div class="l"><span class="i">03</span><h4 data-i18n="storyResult">El resultado</h4></div><p data-i18n="p2Result">Un modelo de <strong>4 etapas</strong> (Contratación, Onboarding, Vida Laboral, Desvinculación) que ordena todo el ciclo documental, con auditoría y trazabilidad completa — y un <strong>pipeline de selección tipo kanban</strong> que profesionaliza el reclutamiento. Validado con RRHH de Colombia, España y Chile.</p></div>
         </div>
 
         <!-- Teaser: 1 mockup de laptop plano, sin fondo -->
         <div class="pj-preview desktop single">
-          <button class="thumb" data-open-case="case-gdl" aria-label="Ver caso completo">
+          <button class="thumb" data-open-case="case-gdl" aria-label="Ver caso completo" data-i18n-aria="viewCaseLabel">
             <div class="laptop-stage">
               <div class="laptop">
                 <div class="laptop-screen">
-                  <div class="laptop-inner"><img src="assets/proyecto-gdl/dashboard-main.png" alt="Dashboard de gestión documental" loading="lazy" /></div>
+                  <div class="laptop-inner"><img src="assets/proyecto-gdl/dashboard-main.png" alt="Dashboard de gestión documental" data-i18n-alt="p2Alt1" loading="lazy" /></div>
                 </div>
                 <div class="laptop-deck"><div class="laptop-trackpad"></div></div>
               </div>
             </div>
           </button>
         </div>
-        <button class="pj-cta" data-open-case="case-gdl">Ver caso completo <span>→</span></button>
+        <button class="pj-cta" data-open-case="case-gdl" data-i18n="viewCaseCta">Ver caso completo <span>→</span></button>
       </article>
 
       <!-- Proyecto 03 — real -->
       <article class="pj reveal" style="margin-top: clamp(3rem,6vw,4.5rem);">
         <div class="pj-kicker">
-          <div class="lbl muted">Proyecto 03</div>
-          <div class="st">Prototipo validado</div>
+          <div class="lbl muted" data-i18n="p3Label">Proyecto 03</div>
+          <div class="st" data-i18n="statusPrototype">Prototipo validado</div>
         </div>
-        <h3>Ventas CRM Mobile</h3>
-        <p class="pj-sub">Rediseño completo de la app de ventas para terreno: de una experiencia inconsistente y confusa, a un flujo claro validado con usuarios reales.</p>
+        <h3 data-i18n="p3Title">Ventas CRM Mobile</h3>
+        <p class="pj-sub" data-i18n="p3Sub">Rediseño completo de la app de ventas para terreno: de una experiencia inconsistente y confusa, a un flujo claro validado con usuarios reales.</p>
 
         <div class="pj-meta">
-          <div><div class="l">Rol</div><div class="v">Diseñador UX/UI<br />(en equipo)</div></div>
-          <div><div class="l">Producto</div><div class="v">Softland CRM<br />Ventas Mobile</div></div>
-          <div><div class="l">Alcance</div><div class="v">Research · UX Writing<br />UI · Testing</div></div>
-          <div><div class="l">Estado</div><div class="v">Prototipo validado</div></div>
+          <div><div class="l" data-i18n="metaRole">Rol</div><div class="v" data-i18n="p3RoleV">Diseñador UX/UI<br />(en equipo)</div></div>
+          <div><div class="l" data-i18n="metaProduct">Producto</div><div class="v" data-i18n="p3ProductV">Softland CRM<br />Ventas Mobile</div></div>
+          <div><div class="l" data-i18n="metaScope">Alcance</div><div class="v" data-i18n="p3ScopeV">Research · UX Writing<br />UI · Testing</div></div>
+          <div><div class="l" data-i18n="metaStatus">Estado</div><div class="v" data-i18n="statusPrototype">Prototipo validado</div></div>
         </div>
 
         <div class="pj-story">
-          <div class="b"><div class="l"><span class="i">01</span><h4>El problema</h4></div><p>Los usuarios encontraban la app <strong>difícil de usar y mal diseñada</strong>: inconsistencias visuales entre pantallas y un <strong>UX writing confuso</strong>, con etiquetas ambiguas que no guiaban al vendedor durante el flujo de venta.</p></div>
-          <div class="b"><div class="l"><span class="i">02</span><h4>El proceso</h4></div><p>Rediseñamos la aplicación completa en equipo, pantalla por pantalla, ordenando la jerarquía visual y reescribiendo el lenguaje de la interfaz. Cada flujo se <strong>testeó directamente con usuarios y stakeholders</strong> que conocían la app a fondo.</p></div>
-          <div class="b"><div class="l"><span class="i">03</span><h4>El resultado</h4></div><p>El prototipo fue <strong>validado con usuarios y stakeholders</strong>, quienes confirmaron una experiencia <strong>más clara, rápida y fácil de usar</strong> que la versión anterior.</p></div>
+          <div class="b"><div class="l"><span class="i">01</span><h4 data-i18n="storyProblem">El problema</h4></div><p data-i18n="p3Problem">Los usuarios encontraban la app <strong>difícil de usar y mal diseñada</strong>: inconsistencias visuales entre pantallas y un <strong>UX writing confuso</strong>, con etiquetas ambiguas que no guiaban al vendedor durante el flujo de venta.</p></div>
+          <div class="b"><div class="l"><span class="i">02</span><h4 data-i18n="storyProcess">El proceso</h4></div><p data-i18n="p3Process">Rediseñamos la aplicación completa en equipo, pantalla por pantalla, ordenando la jerarquía visual y reescribiendo el lenguaje de la interfaz. Cada flujo se <strong>testeó directamente con usuarios y stakeholders</strong> que conocían la app a fondo.</p></div>
+          <div class="b"><div class="l"><span class="i">03</span><h4 data-i18n="storyResult">El resultado</h4></div><p data-i18n="p3Result">El prototipo fue <strong>validado con usuarios y stakeholders</strong>, quienes confirmaron una experiencia <strong>más clara, rápida y fácil de usar</strong> que la versión anterior.</p></div>
         </div>
 
         <!-- Teaser: 2 mockups pequeños → modal con el caso completo -->
         <div class="pj-preview">
-          <button class="thumb" data-open-case="case-ventas" aria-label="Ver caso completo"><div class="device device-sm"><img src="assets/proyecto-ventas-crm/home-agenda.png" alt="Inicio de la app con accesos directos" loading="lazy" /></div></button>
-          <button class="thumb" data-open-case="case-ventas" aria-label="Ver caso completo"><div class="device device-sm"><img src="assets/proyecto-ventas-crm/catalogo.png" alt="Catálogo de productos con fotos reales" loading="lazy" /></div></button>
+          <button class="thumb" data-open-case="case-ventas" aria-label="Ver caso completo" data-i18n-aria="viewCaseLabel"><div class="device device-sm"><img src="assets/proyecto-ventas-crm/home-agenda.png" alt="Inicio de la app con accesos directos" data-i18n-alt="p3Alt1" loading="lazy" /></div></button>
+          <button class="thumb" data-open-case="case-ventas" aria-label="Ver caso completo" data-i18n-aria="viewCaseLabel"><div class="device device-sm"><img src="assets/proyecto-ventas-crm/catalogo.png" alt="Catálogo de productos con fotos reales" data-i18n-alt="p3Alt2" loading="lazy" /></div></button>
         </div>
-        <button class="pj-cta" data-open-case="case-ventas">Ver caso completo <span>→</span></button>
+        <button class="pj-cta" data-open-case="case-ventas" data-i18n="viewCaseCta">Ver caso completo <span>→</span></button>
       </article>
 
     </div>
@@ -538,14 +550,14 @@
   <section id="experiencia" style="border-top:1px solid var(--line-soft);">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2 class="anton">Experiencia</h2>
-        <div class="meta"><div class="num">[03]</div><div class="lbl muted">Trayectoria</div></div>
+        <h2 class="anton" data-i18n="navExperience">Experiencia</h2>
+        <div class="meta"><div class="num">[03]</div><div class="lbl muted" data-i18n="secTrajectory">Trayectoria</div></div>
       </div>
 
-      <div class="exp reveal"><div class="yr">2021 — 2026</div><div><h4>Diseñador UX/UI</h4><div class="co">Softland · Santiago</div><p>Diseño y prototipado en Figma, sistemas de diseño escalables, dashboards intensivos en datos y simplificación de flujos complejos en software empresarial (CRM, ERP, HCM, SaaS).</p></div></div>
-      <div class="exp reveal"><div class="yr">2005 — 2021</div><div><h4>Diseñador Web &amp; Gráfico Senior</h4><div class="co">Grupo Softland · Santiago</div><p>Identidad y desarrollo de interfaces web para atención a clientes y mejora continua. Apoyo a desarrollo en la planificación de interfaces de los sistemas de gestión, ERP y Recursos Humanos.</p></div></div>
-      <div class="exp reveal"><div class="yr">2003 — 2005</div><div><h4>Diseñador gráfico y web</h4><div class="co">SENCE · Freelance</div><p>Diseño gráfico y web para proyectos institucionales y clientes independientes.</p></div></div>
-      <div class="exp reveal"><div class="yr">2000 — 2002</div><div><h4>Diseñador multimedia</h4><div class="co">Telefónica Chile</div><p>Diseño de cursos e-Learning, gráfica para campus virtuales y animaciones.</p></div></div>
+      <div class="exp reveal"><div class="yr">2021 — 2026</div><div><h4 data-i18n="exp1Title">Diseñador UX/UI</h4><div class="co">Softland · Santiago</div><p data-i18n="exp1Desc">Diseño y prototipado en Figma, sistemas de diseño escalables, dashboards intensivos en datos y simplificación de flujos complejos en software empresarial (CRM, ERP, HCM, SaaS).</p></div></div>
+      <div class="exp reveal"><div class="yr">2005 — 2021</div><div><h4 data-i18n="exp2Title">Diseñador Web &amp; Gráfico Senior</h4><div class="co">Grupo Softland · Santiago</div><p data-i18n="exp2Desc">Identidad y desarrollo de interfaces web para atención a clientes y mejora continua. Apoyo a desarrollo en la planificación de interfaces de los sistemas de gestión, ERP y Recursos Humanos.</p></div></div>
+      <div class="exp reveal"><div class="yr">2003 — 2005</div><div><h4 data-i18n="exp3Title">Diseñador gráfico y web</h4><div class="co">SENCE · Freelance</div><p data-i18n="exp3Desc">Diseño gráfico y web para proyectos institucionales y clientes independientes.</p></div></div>
+      <div class="exp reveal"><div class="yr">2000 — 2002</div><div><h4 data-i18n="exp4Title">Diseñador multimedia</h4><div class="co">Telefónica Chile</div><p data-i18n="exp4Desc">Diseño de cursos e-Learning, gráfica para campus virtuales y animaciones.</p></div></div>
     </div>
   </section>
 
@@ -553,22 +565,22 @@
   <section id="skills" style="border-top:1px solid var(--line-soft);">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2 class="anton" style="font-size:clamp(2rem,6vw,4.5rem);">Herramientas &amp; formación</h2>
-        <div class="meta"><div class="num">[04]</div><div class="lbl muted">Capacidades</div></div>
+        <h2 class="anton" style="font-size:clamp(2rem,6vw,4.5rem);" data-i18n="skillsTitle">Herramientas &amp; formación</h2>
+        <div class="meta"><div class="num">[04]</div><div class="lbl muted" data-i18n="secCapabilities">Capacidades</div></div>
       </div>
       <div class="two">
         <div class="reveal">
-          <div class="ct">Especialidades</div>
-          <div class="tags" style="gap:.6rem;">
+          <div class="ct" data-i18n="ctSpecialties">Especialidades</div>
+          <div class="tags" style="gap:.6rem;" data-i18n="tagsList">
             <span>Diseño UX/UI</span><span>Figma</span><span>Prototipado</span><span>Sistemas de diseño</span><span>Dashboards data-intensive</span><span>Flujos B2B</span><span>Diseño móvil</span><span>Sistemas POS</span><span>IA aplicada al diseño</span><span>Diseño de interacción</span>
           </div>
         </div>
         <div class="reveal">
-          <div class="ct">Educación</div>
+          <div class="ct" data-i18n="ctEducation">Educación</div>
           <ul class="list">
-            <li><span>UNIACC — Comunicador Audiovisual</span><em>1994–98</em></li>
-            <li><span>Duoc UC — Diseño Gráfico Digital</span><em>1999–01</em></li>
-            <li><span>IPLA — Productor de sistemas multimedia</span><em>2002–04</em></li>
+            <li><span data-i18n="edu1">UNIACC — Comunicador Audiovisual</span><em>1994–98</em></li>
+            <li><span data-i18n="edu2">Duoc UC — Diseño Gráfico Digital</span><em>1999–01</em></li>
+            <li><span data-i18n="edu3">IPLA — Productor de sistemas multimedia</span><em>2002–04</em></li>
           </ul>
         </div>
       </div>
@@ -577,10 +589,10 @@
       <div class="certs-block reveal">
         <div class="certs-head">
           <div>
-            <div class="ct" style="margin-bottom:0;">Certificaciones</div>
+            <div class="ct" style="margin-bottom:0;" data-i18n="ctCertifications">Certificaciones</div>
             <div class="certs-sub">Coderhouse · Interaction Design Foundation (IxDF)</div>
           </div>
-          <div class="certs-count"><span class="n">11</span><span class="l">Certificaciones<br />2022 — 2026</span></div>
+          <div class="certs-count"><span class="n">11</span><span class="l" data-i18n="certsCountLabel">Certificaciones<br />2022 — 2026</span></div>
         </div>
         <div class="cert-grid">
           <a class="cert-card" href="https://ixdf.org/members/mauricio-llinas/certificate/course/9f51fa5a-e698-4b6c-a55f-65d0c2c0b58e" target="_blank" rel="noopener"><div class="cert-logo"><img src="interaction_design_org_foundation_logo.jpeg" alt="IxDF" /></div><div class="cert-info"><div class="cert-title">UI Design Patterns for Successful Software</div><div class="cert-meta">IxDF · jun. 2026</div></div></a>
@@ -603,88 +615,88 @@
   <section id="contacto" class="contact">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2 class="anton">Contacto</h2>
-        <div class="meta"><div class="num" style="color:var(--grey);">[05]</div><div class="lbl" style="color:var(--grey);">Conversemos</div></div>
+        <h2 class="anton" data-i18n="navContact">Contacto</h2>
+        <div class="meta"><div class="num" style="color:var(--grey);">[05]</div><div class="lbl" style="color:var(--grey);" data-i18n="secConverse">Conversemos</div></div>
       </div>
       <div class="sline inv reveal"><span class="seg"></span></div>
       <div class="reveal" style="margin-top:2rem;">
-        <div class="lbl" style="color:var(--grey);">¿Tienes un proyecto donde lo complejo deba volverse simple?</div><br />
+        <div class="lbl" style="color:var(--grey);" data-i18n="contactQuestion">¿Tienes un proyecto donde lo complejo deba volverse simple?</div><br />
         <a href="mailto:mauroll@gmail.com" class="big-mail">mauroll@gmail.com</a>
         <div>
-          <a href="CV-Mauricio-Llinas.pdf" download="CV-Mauricio-Llinas.pdf" class="pill light">Descargar CV <span class="arw">↓</span></a>
+          <a href="CV-Mauricio-Llinas.pdf" download="CV-Mauricio-Llinas.pdf" class="pill light" id="cvDownload" data-i18n="cvDownloadCta">Descargar CV <span class="arw">↓</span></a>
         </div>
       </div>
       <div class="clinks reveal">
-        <a href="tel:+56936935575"><span class="l">Teléfono</span><span class="v">+56 9 3693 5575</span></a>
+        <a href="tel:+56936935575"><span class="l" data-i18n="clinkPhone">Teléfono</span><span class="v">+56 9 3693 5575</span></a>
         <a href="https://www.linkedin.com/in/mauriciollinas" target="_blank" rel="noopener"><span class="l">LinkedIn</span><span class="v">/in/mauriciollinas</span></a>
-        <a href="https://ixdf.org/members/mauricio-llinas" target="_blank" rel="noopener"><span class="l">Interaction Design Foundation</span><span class="v">Perfil IxDF</span></a>
-        <a href="#top"><span class="l">Ubicación</span><span class="v">Santiago, Chile</span></a>
+        <a href="https://ixdf.org/members/mauricio-llinas" target="_blank" rel="noopener"><span class="l">Interaction Design Foundation</span><span class="v" data-i18n="ixdfProfileValue">Perfil IxDF</span></a>
+        <a href="#top"><span class="l" data-i18n="clinkLocation">Ubicación</span><span class="v">Santiago, Chile</span></a>
       </div>
     </div>
   </section>
 
   <!-- MODAL: CASO COMPLETO -->
-  <div class="case" id="case-notas" aria-hidden="true" role="dialog" aria-label="Caso completo: Aprobación de Notas de Venta">
-    <button class="case-close" id="caseClose" aria-label="Cerrar">✕</button>
+  <div class="case" id="case-notas" aria-hidden="true" role="dialog" aria-label="Caso completo: Aprobación de Notas de Venta" data-i18n-aria="p1ModalAria">
+    <button class="case-close" id="caseClose" aria-label="Cerrar" data-i18n-aria="closeLabel">✕</button>
     <div class="case-panel" id="casePanel">
       <div class="case-inner">
         <div class="case-kicker">
-          <div class="lbl muted">Proyecto 01 · Caso completo</div>
-          <div class="pj-kicker st">En producción</div>
+          <div class="lbl muted" data-i18n="p1FullCaseLabel">Proyecto 01 · Caso completo</div>
+          <div class="pj-kicker st" data-i18n="statusProd">En producción</div>
         </div>
-        <h3>Aprobación de Notas de Venta</h3>
-        <p class="case-sub">El rediseño completo: del módulo legacy de escritorio a la nueva experiencia móvil en el CRM de Softland.</p>
+        <h3 data-i18n="p1Title">Aprobación de Notas de Venta</h3>
+        <p class="case-sub" data-i18n="p1CaseSub">El rediseño completo: del módulo legacy de escritorio a la nueva experiencia móvil en el CRM de Softland.</p>
 
         <!-- Antes / Después -->
-        <div class="pj-blockhead">Antes → Después</div>
+        <div class="pj-blockhead" data-i18n="beforeAfterHeading">Antes → Después</div>
         <div class="pj-ba">
           <div>
-            <div class="cap"><b>Antes</b><span>Escritorio legacy — denso y una por una</span></div>
+            <div class="cap"><b data-i18n="before">Antes</b><span data-i18n="p1BeforeCaption">Escritorio legacy — denso y una por una</span></div>
             <div class="legacy-stack">
-              <div class="shot-legacy"><img src="assets/proyecto-notas-venta/legacy-4.png" alt="Legacy: aprobación de nota de venta con popup de motivo" loading="lazy" /></div>
-              <div class="shot-legacy"><img src="assets/proyecto-notas-venta/legacy-1.png" alt="Legacy: grilla de márgenes de la nota de venta" loading="lazy" /></div>
-              <div class="shot-legacy"><img src="assets/proyecto-notas-venta/legacy-3.png" alt="Legacy: pantalla de filtros previos" loading="lazy" /></div>
+              <div class="shot-legacy"><img src="assets/proyecto-notas-venta/legacy-4.png" alt="Legacy: aprobación de nota de venta con popup de motivo" data-i18n-alt="p1LegacyAlt1" loading="lazy" /></div>
+              <div class="shot-legacy"><img src="assets/proyecto-notas-venta/legacy-1.png" alt="Legacy: grilla de márgenes de la nota de venta" data-i18n-alt="p1LegacyAlt2" loading="lazy" /></div>
+              <div class="shot-legacy"><img src="assets/proyecto-notas-venta/legacy-3.png" alt="Legacy: pantalla de filtros previos" data-i18n-alt="p1LegacyAlt3" loading="lazy" /></div>
             </div>
           </div>
           <div>
-            <div class="cap"><b>Después</b><span>Móvil — lista con aprobación múltiple</span></div>
-            <div class="device"><img src="assets/proyecto-notas-venta/mobile-lista.png" alt="Nueva lista móvil de aprobación de notas de venta" loading="lazy" /></div>
+            <div class="cap"><b data-i18n="after">Después</b><span data-i18n="p1AfterCaption">Móvil — lista con aprobación múltiple</span></div>
+            <div class="device"><img src="assets/proyecto-notas-venta/mobile-lista.png" alt="Nueva lista móvil de aprobación de notas de venta" data-i18n-alt="p1AfterAlt" loading="lazy" /></div>
           </div>
         </div>
 
         <!-- Flujo completo -->
         <div class="pj-flow">
-          <div class="pj-blockhead">El flujo, decisión por decisión</div>
+          <div class="pj-blockhead" data-i18n="flowHeading">El flujo, decisión por decisión</div>
           <div class="gal">
             <div class="gal-item">
-              <div class="device"><img src="assets/proyecto-notas-venta/mobile-detalle-productos.png" alt="Detalle de la nota en pestañas" loading="lazy" /></div>
-              <h4><span class="n">01</span>Detalle en pestañas</h4>
-              <p>Separé la información en Productos, Margen Global y Totales. Adiós a la grilla densa con scroll horizontal del legacy.</p>
+              <div class="device"><img src="assets/proyecto-notas-venta/mobile-detalle-productos.png" alt="Detalle de la nota en pestañas" data-i18n-alt="p1Flow1Alt" loading="lazy" /></div>
+              <h4><span class="n">01</span><span data-i18n="p1Flow1Title">Detalle en pestañas</span></h4>
+              <p data-i18n="p1Flow1Desc">Separé la información en Productos, Margen Global y Totales. Adiós a la grilla densa con scroll horizontal del legacy.</p>
             </div>
             <div class="gal-item">
-              <div class="device"><img src="assets/proyecto-notas-venta/mobile-margen-global.png" alt="Márgenes de la nota resaltados" loading="lazy" /></div>
-              <h4><span class="n">02</span>Márgenes de un vistazo</h4>
-              <p>Los márgenes clave resaltados en verde, para aprobar con criterio y rapidez.</p>
+              <div class="device"><img src="assets/proyecto-notas-venta/mobile-margen-global.png" alt="Márgenes de la nota resaltados" data-i18n-alt="p1Flow2Alt" loading="lazy" /></div>
+              <h4><span class="n">02</span><span data-i18n="p1Flow2Title">Márgenes de un vistazo</span></h4>
+              <p data-i18n="p1Flow2Desc">Los márgenes clave resaltados en verde, para aprobar con criterio y rapidez.</p>
             </div>
             <div class="gal-item">
-              <div class="device"><img src="assets/proyecto-notas-venta/mobile-margen-producto.png" alt="Detalle de margen por producto" loading="lazy" /></div>
-              <h4><span class="n">03</span>Drill-down al producto</h4>
-              <p>Desde Productos se baja al margen de cada ítem, sin perder el contexto.</p>
+              <div class="device"><img src="assets/proyecto-notas-venta/mobile-margen-producto.png" alt="Detalle de margen por producto" data-i18n-alt="p1Flow3Alt" loading="lazy" /></div>
+              <h4><span class="n">03</span><span data-i18n="p1Flow3Title">Drill-down al producto</span></h4>
+              <p data-i18n="p1Flow3Desc">Desde Productos se baja al margen de cada ítem, sin perder el contexto.</p>
             </div>
             <div class="gal-item">
-              <div class="device"><img src="assets/proyecto-notas-venta/mobile-estado-credito.png" alt="Estado de crédito del cliente" loading="lazy" /></div>
-              <h4><span class="n">04</span>Crédito en contexto</h4>
-              <p>El aprobador ve saldo, línea y sobregiro (en rojo) sin salir del flujo. Decide informado, no a ciegas.</p>
+              <div class="device"><img src="assets/proyecto-notas-venta/mobile-estado-credito.png" alt="Estado de crédito del cliente" data-i18n-alt="p1Alt2" loading="lazy" /></div>
+              <h4><span class="n">04</span><span data-i18n="p1Flow4Title">Crédito en contexto</span></h4>
+              <p data-i18n="p1Flow4Desc">El aprobador ve saldo, línea y sobregiro (en rojo) sin salir del flujo. Decide informado, no a ciegas.</p>
             </div>
             <div class="gal-item">
-              <div class="device"><img src="assets/proyecto-notas-venta/mobile-filtros.png" alt="Búsqueda, orden y filtros" loading="lazy" /></div>
-              <h4><span class="n">05</span>Buscar, ordenar, filtrar</h4>
-              <p>Encontrar la nota correcta entre cientos, en segundos.</p>
+              <div class="device"><img src="assets/proyecto-notas-venta/mobile-filtros.png" alt="Búsqueda, orden y filtros" data-i18n-alt="p1Flow5Alt" loading="lazy" /></div>
+              <h4><span class="n">05</span><span data-i18n="p1Flow5Title">Buscar, ordenar, filtrar</span></h4>
+              <p data-i18n="p1Flow5Desc">Encontrar la nota correcta entre cientos, en segundos.</p>
             </div>
             <div class="gal-item">
-              <div class="device"><img src="assets/proyecto-notas-venta/mobile-confirmacion.png" alt="Confirmación de aprobación múltiple" loading="lazy" /></div>
-              <h4><span class="n">06</span>Confirmación con comentarios</h4>
-              <p>Cierre seguro de la aprobación masiva, con espacio para justificar.</p>
+              <div class="device"><img src="assets/proyecto-notas-venta/mobile-confirmacion.png" alt="Confirmación de aprobación múltiple" data-i18n-alt="p1Flow6Alt" loading="lazy" /></div>
+              <h4><span class="n">06</span><span data-i18n="p1Flow6Title">Confirmación con comentarios</span></h4>
+              <p data-i18n="p1Flow6Desc">Cierre seguro de la aprobación masiva, con espacio para justificar.</p>
             </div>
           </div>
         </div>
@@ -693,72 +705,72 @@
   </div>
 
   <!-- MODAL: CASO COMPLETO — GDL -->
-  <div class="case" id="case-gdl" aria-hidden="true" role="dialog" aria-label="Caso completo: GDL — Gestión Documental y Selección">
-    <button class="case-close" aria-label="Cerrar">✕</button>
+  <div class="case" id="case-gdl" aria-hidden="true" role="dialog" aria-label="Caso completo: GDL — Gestión Documental y Selección" data-i18n-aria="p2ModalAria">
+    <button class="case-close" aria-label="Cerrar" data-i18n-aria="closeLabel">✕</button>
     <div class="case-panel">
       <div class="case-inner">
         <div class="case-kicker">
-          <div class="lbl muted">Proyecto 02 · Caso completo</div>
-          <div class="pj-kicker st">En desarrollo</div>
+          <div class="lbl muted" data-i18n="p2FullCaseLabel">Proyecto 02 · Caso completo</div>
+          <div class="pj-kicker st" data-i18n="statusDev">En desarrollo</div>
         </div>
-        <h3>GDL — Gestión Documental &amp; Selección</h3>
-        <p class="case-sub">Un sistema HCM diseñado desde cero: orden, trazabilidad y control documental para todo el ciclo de vida del colaborador, y un pipeline profesional de selección de talento.</p>
+        <h3 data-i18n="p2Title">GDL — Gestión Documental &amp; Selección</h3>
+        <p class="case-sub" data-i18n="p2CaseSub">Un sistema HCM diseñado desde cero: orden, trazabilidad y control documental para todo el ciclo de vida del colaborador, y un pipeline profesional de selección de talento.</p>
 
-        <div class="pj-blockhead">Gestión Documental</div>
+        <div class="pj-blockhead" data-i18n="docManagementHeading">Gestión Documental</div>
         <div class="case-gallery">
           <div class="case-shot">
-            <div class="browser full"><div class="bar"><span></span><span></span><span></span></div><img src="assets/proyecto-gdl/dashboard-main.png" alt="Panel general del ciclo de vida documental" loading="lazy" /></div>
-            <h4>Panel general</h4>
-            <p>Un vistazo al ciclo de vida documental completo —contratación, onboarding, vida laboral y desvinculación— con alertas y volumen de documentos en tiempo real.</p>
+            <div class="browser full"><div class="bar"><span></span><span></span><span></span></div><img src="assets/proyecto-gdl/dashboard-main.png" alt="Panel general del ciclo de vida documental" data-i18n-alt="p2Shot1Alt" loading="lazy" /></div>
+            <h4 data-i18n="p2Shot1Title">Panel general</h4>
+            <p data-i18n="p2Shot1Desc">Un vistazo al ciclo de vida documental completo —contratación, onboarding, vida laboral y desvinculación— con alertas y volumen de documentos en tiempo real.</p>
           </div>
           <div class="case-shot">
-            <div class="browser full"><div class="bar"><span></span><span></span><span></span></div><img src="assets/proyecto-gdl/dashboard-contratacion.png" alt="Dashboard de la etapa de contratación" loading="lazy" /></div>
-            <h4>Detalle por etapa</h4>
-            <p>Cada etapa tiene su propio panel — acá, Contratación: expedientes completos, documentación crítica faltante y contratos por firmar. El mismo patrón se repite en Onboarding, Vida Laboral y Desvinculación.</p>
+            <div class="browser full"><div class="bar"><span></span><span></span><span></span></div><img src="assets/proyecto-gdl/dashboard-contratacion.png" alt="Dashboard de la etapa de contratación" data-i18n-alt="p2Shot2Alt" loading="lazy" /></div>
+            <h4 data-i18n="p2Shot2Title">Detalle por etapa</h4>
+            <p data-i18n="p2Shot2Desc">Cada etapa tiene su propio panel — acá, Contratación: expedientes completos, documentación crítica faltante y contratos por firmar. El mismo patrón se repite en Onboarding, Vida Laboral y Desvinculación.</p>
           </div>
           <div class="case-shot">
-            <div class="browser full"><div class="bar"><span></span><span></span><span></span></div><img src="assets/proyecto-gdl/operacion-control.png" alt="Operación y control de documentos pendientes" loading="lazy" /></div>
-            <h4>Operación y control</h4>
-            <p>Todos los documentos pendientes priorizados por urgencia —crítico, requiere atención, sin atención— para que nada se pierda entre cientos de expedientes.</p>
+            <div class="browser full"><div class="bar"><span></span><span></span><span></span></div><img src="assets/proyecto-gdl/operacion-control.png" alt="Operación y control de documentos pendientes" data-i18n-alt="p2Shot3Alt" loading="lazy" /></div>
+            <h4 data-i18n="p2Shot3Title">Operación y control</h4>
+            <p data-i18n="p2Shot3Desc">Todos los documentos pendientes priorizados por urgencia —crítico, requiere atención, sin atención— para que nada se pierda entre cientos de expedientes.</p>
           </div>
           <div class="case-shot">
-            <div class="browser full"><div class="bar"><span></span><span></span><span></span></div><img src="assets/proyecto-gdl/consulta-colaborador.png" alt="Consulta de documentos por colaborador" loading="lazy" /></div>
-            <h4>Consulta y accesibilidad</h4>
-            <p>Encontrar cualquier documento por colaborador o por tipo, en segundos — la accesibilidad que el proceso disperso no tenía.</p>
+            <div class="browser full"><div class="bar"><span></span><span></span><span></span></div><img src="assets/proyecto-gdl/consulta-colaborador.png" alt="Consulta de documentos por colaborador" data-i18n-alt="p2Shot4Alt" loading="lazy" /></div>
+            <h4 data-i18n="p2Shot4Title">Consulta y accesibilidad</h4>
+            <p data-i18n="p2Shot4Desc">Encontrar cualquier documento por colaborador o por tipo, en segundos — la accesibilidad que el proceso disperso no tenía.</p>
           </div>
           <div class="case-shot">
-            <div class="browser full"><div class="bar"><span></span><span></span><span></span></div><img src="assets/proyecto-gdl/auditoria.png" alt="Auditoría y trazabilidad" loading="lazy" /></div>
-            <h4>Auditoría y trazabilidad</h4>
-            <p>Cada acción queda registrada: quién, cuándo y qué cambió. La base para cumplir estándares y certificaciones más exigentes.</p>
+            <div class="browser full"><div class="bar"><span></span><span></span><span></span></div><img src="assets/proyecto-gdl/auditoria.png" alt="Auditoría y trazabilidad" data-i18n-alt="p2Shot5Alt" loading="lazy" /></div>
+            <h4 data-i18n="p2Shot5Title">Auditoría y trazabilidad</h4>
+            <p data-i18n="p2Shot5Desc">Cada acción queda registrada: quién, cuándo y qué cambió. La base para cumplir estándares y certificaciones más exigentes.</p>
           </div>
           <div class="case-shot">
-            <div class="browser full"><div class="bar"><span></span><span></span><span></span></div><img src="assets/proyecto-gdl/auditoria-detalle.png" alt="Detalle de un evento de auditoría" loading="lazy" /></div>
-            <h4>Trazabilidad al detalle</h4>
-            <p>Cada evento se puede auditar hasta el documento exacto: identificación, estado anterior y actual, motivo del cambio.</p>
+            <div class="browser full"><div class="bar"><span></span><span></span><span></span></div><img src="assets/proyecto-gdl/auditoria-detalle.png" alt="Detalle de un evento de auditoría" data-i18n-alt="p2Shot6Alt" loading="lazy" /></div>
+            <h4 data-i18n="p2Shot6Title">Trazabilidad al detalle</h4>
+            <p data-i18n="p2Shot6Desc">Cada evento se puede auditar hasta el documento exacto: identificación, estado anterior y actual, motivo del cambio.</p>
           </div>
         </div>
 
-        <div class="pj-blockhead" style="margin-top: clamp(2.5rem,5vw,3.5rem);">Selección de personal</div>
+        <div class="pj-blockhead" style="margin-top: clamp(2.5rem,5vw,3.5rem);" data-i18n="recruitmentHeading">Selección de personal</div>
         <div class="case-gallery">
           <div class="case-shot">
-            <div class="browser full"><div class="bar"><span></span><span></span><span></span></div><img src="assets/proyecto-gdl/seleccion-procesos.png" alt="Procesos de selección activos" loading="lazy" /></div>
-            <h4>Procesos de selección</h4>
-            <p>Todos los procesos de reclutamiento activos, con sus etapas y el avance de postulantes de un vistazo.</p>
+            <div class="browser full"><div class="bar"><span></span><span></span><span></span></div><img src="assets/proyecto-gdl/seleccion-procesos.png" alt="Procesos de selección activos" data-i18n-alt="p2Shot7Alt" loading="lazy" /></div>
+            <h4 data-i18n="p2Shot7Title">Procesos de selección</h4>
+            <p data-i18n="p2Shot7Desc">Todos los procesos de reclutamiento activos, con sus etapas y el avance de postulantes de un vistazo.</p>
           </div>
           <div class="case-shot">
-            <div class="browser full"><div class="bar"><span></span><span></span><span></span></div><img src="assets/proyecto-gdl/seleccion-kanban.png" alt="Pipeline kanban de un proceso de selección" loading="lazy" /></div>
-            <h4>Pipeline por etapas</h4>
-            <p>De la evaluación de CV a la selección final, en un tablero kanban que ordena a cada postulante en su etapa.</p>
+            <div class="browser full"><div class="bar"><span></span><span></span><span></span></div><img src="assets/proyecto-gdl/seleccion-kanban.png" alt="Pipeline kanban de un proceso de selección" data-i18n-alt="p2Shot8Alt" loading="lazy" /></div>
+            <h4 data-i18n="p2Shot8Title">Pipeline por etapas</h4>
+            <p data-i18n="p2Shot8Desc">De la evaluación de CV a la selección final, en un tablero kanban que ordena a cada postulante en su etapa.</p>
           </div>
           <div class="case-shot">
-            <div class="browser full"><div class="bar"><span></span><span></span><span></span></div><img src="assets/proyecto-gdl/seleccion-postulante-resumen.png" alt="Evaluación de un postulante" loading="lazy" /></div>
-            <h4>Evaluación del postulante</h4>
-            <p>Killer questions, actividad y comentarios del equipo, todo centralizado en la ficha de cada postulante.</p>
+            <div class="browser full"><div class="bar"><span></span><span></span><span></span></div><img src="assets/proyecto-gdl/seleccion-postulante-resumen.png" alt="Evaluación de un postulante" data-i18n-alt="p2Shot9Alt" loading="lazy" /></div>
+            <h4 data-i18n="p2Shot9Title">Evaluación del postulante</h4>
+            <p data-i18n="p2Shot9Desc">Killer questions, actividad y comentarios del equipo, todo centralizado en la ficha de cada postulante.</p>
           </div>
           <div class="case-shot">
-            <div class="browser full"><div class="bar"><span></span><span></span><span></span></div><img src="assets/proyecto-gdl/seleccion-postulante-documentos.png" alt="Documentos del postulante" loading="lazy" /></div>
-            <h4>Documentos del postulante</h4>
-            <p>La misma lógica de gestión documental aplicada a selección: solicitar, cargar y controlar archivos sin salir del flujo.</p>
+            <div class="browser full"><div class="bar"><span></span><span></span><span></span></div><img src="assets/proyecto-gdl/seleccion-postulante-documentos.png" alt="Documentos del postulante" data-i18n-alt="p2Shot10Alt" loading="lazy" /></div>
+            <h4 data-i18n="p2Shot10Title">Documentos del postulante</h4>
+            <p data-i18n="p2Shot10Desc">La misma lógica de gestión documental aplicada a selección: solicitar, cargar y controlar archivos sin salir del flujo.</p>
           </div>
         </div>
       </div>
@@ -766,69 +778,69 @@
   </div>
 
   <!-- MODAL: CASO COMPLETO — VENTAS CRM MOBILE -->
-  <div class="case" id="case-ventas" aria-hidden="true" role="dialog" aria-label="Caso completo: Ventas CRM Mobile">
-    <button class="case-close" aria-label="Cerrar">✕</button>
+  <div class="case" id="case-ventas" aria-hidden="true" role="dialog" aria-label="Caso completo: Ventas CRM Mobile" data-i18n-aria="p3ModalAria">
+    <button class="case-close" aria-label="Cerrar" data-i18n-aria="closeLabel">✕</button>
     <div class="case-panel">
       <div class="case-inner">
         <div class="case-kicker">
-          <div class="lbl muted">Proyecto 03 · Caso completo</div>
-          <div class="pj-kicker st">Prototipo validado</div>
+          <div class="lbl muted" data-i18n="p3FullCaseLabel">Proyecto 03 · Caso completo</div>
+          <div class="pj-kicker st" data-i18n="statusPrototype">Prototipo validado</div>
         </div>
-        <h3>Ventas CRM Mobile</h3>
-        <p class="case-sub">El rediseño completo: de una app inconsistente y confusa, a un flujo de venta claro, validado con usuarios y stakeholders.</p>
+        <h3 data-i18n="p3Title">Ventas CRM Mobile</h3>
+        <p class="case-sub" data-i18n="p3CaseSub">El rediseño completo: de una app inconsistente y confusa, a un flujo de venta claro, validado con usuarios y stakeholders.</p>
 
         <!-- Antes / Después -->
-        <div class="pj-blockhead">Antes → Después</div>
+        <div class="pj-blockhead" data-i18n="beforeAfterHeading">Antes → Después</div>
         <div class="pj-ba">
           <div>
-            <div class="cap"><b>Antes</b><span>Inconsistente y confuso</span></div>
+            <div class="cap"><b data-i18n="before">Antes</b><span data-i18n="p3BeforeCaption">Inconsistente y confuso</span></div>
             <div class="legacy-stack">
-              <div class="device"><img src="assets/proyecto-ventas-crm/legacy-home.png" alt="Legacy: inicio vacío sin accesos directos" loading="lazy" /></div>
-              <div class="device"><img src="assets/proyecto-ventas-crm/legacy-catalogo.png" alt="Legacy: catálogo con imágenes rotas y precios en cero" loading="lazy" /></div>
+              <div class="device"><img src="assets/proyecto-ventas-crm/legacy-home.png" alt="Legacy: inicio vacío sin accesos directos" data-i18n-alt="p3LegacyAlt1" loading="lazy" /></div>
+              <div class="device"><img src="assets/proyecto-ventas-crm/legacy-catalogo.png" alt="Legacy: catálogo con imágenes rotas y precios en cero" data-i18n-alt="p3LegacyAlt2" loading="lazy" /></div>
             </div>
           </div>
           <div>
-            <div class="cap"><b>Después</b><span>Claro y orientado a la acción</span></div>
+            <div class="cap"><b data-i18n="after">Después</b><span data-i18n="p3AfterCaption">Claro y orientado a la acción</span></div>
             <div class="legacy-stack">
-              <div class="device"><img src="assets/proyecto-ventas-crm/home-agenda.png" alt="Nuevo inicio con accesos directos y CTA de venta" loading="lazy" /></div>
-              <div class="device"><img src="assets/proyecto-ventas-crm/catalogo.png" alt="Nuevo catálogo con fotos reales y precios claros" loading="lazy" /></div>
+              <div class="device"><img src="assets/proyecto-ventas-crm/home-agenda.png" alt="Nuevo inicio con accesos directos y CTA de venta" data-i18n-alt="p3Alt1" loading="lazy" /></div>
+              <div class="device"><img src="assets/proyecto-ventas-crm/catalogo.png" alt="Nuevo catálogo con fotos reales y precios claros" data-i18n-alt="p3AfterAlt2" loading="lazy" /></div>
             </div>
           </div>
         </div>
 
         <!-- Flujo completo -->
         <div class="pj-flow">
-          <div class="pj-blockhead">El flujo, decisión por decisión</div>
+          <div class="pj-blockhead" data-i18n="flowHeading">El flujo, decisión por decisión</div>
           <div class="gal">
             <div class="gal-item">
-              <div class="device"><img src="assets/proyecto-ventas-crm/catalogo.png" alt="Catálogo con fotos reales y promociones" loading="lazy" /></div>
-              <h4><span class="n">01</span>Catálogo con contexto real</h4>
-              <p>Fotos reales, promociones visibles y precios claros — nada de placeholders rotos ni productos en $0.</p>
+              <div class="device"><img src="assets/proyecto-ventas-crm/catalogo.png" alt="Catálogo con fotos reales y promociones" data-i18n-alt="p3Flow1Alt" loading="lazy" /></div>
+              <h4><span class="n">01</span><span data-i18n="p3Flow1Title">Catálogo con contexto real</span></h4>
+              <p data-i18n="p3Flow1Desc">Fotos reales, promociones visibles y precios claros — nada de placeholders rotos ni productos en $0.</p>
             </div>
             <div class="gal-item">
-              <div class="device"><img src="assets/proyecto-ventas-crm/clientes.png" alt="Lista de clientes con favoritos y ciudad" loading="lazy" /></div>
-              <h4><span class="n">02</span>Clientes con contexto</h4>
-              <p>Favoritos, ciudad y acceso directo a edición, en vez de una lista plana sin jerarquía.</p>
+              <div class="device"><img src="assets/proyecto-ventas-crm/clientes.png" alt="Lista de clientes con favoritos y ciudad" data-i18n-alt="p3Flow2Alt" loading="lazy" /></div>
+              <h4><span class="n">02</span><span data-i18n="p3Flow2Title">Clientes con contexto</span></h4>
+              <p data-i18n="p3Flow2Desc">Favoritos, ciudad y acceso directo a edición, en vez de una lista plana sin jerarquía.</p>
             </div>
             <div class="gal-item">
-              <div class="device"><img src="assets/proyecto-ventas-crm/compromisos.png" alt="Compromisos filtrados por estado" loading="lazy" /></div>
-              <h4><span class="n">03</span>Compromisos priorizados</h4>
-              <p>Atrasados y pendientes separados de un vistazo, con filtros claros por tipo.</p>
+              <div class="device"><img src="assets/proyecto-ventas-crm/compromisos.png" alt="Compromisos filtrados por estado" data-i18n-alt="p3Flow3Alt" loading="lazy" /></div>
+              <h4><span class="n">03</span><span data-i18n="p3Flow3Title">Compromisos priorizados</span></h4>
+              <p data-i18n="p3Flow3Desc">Atrasados y pendientes separados de un vistazo, con filtros claros por tipo.</p>
             </div>
             <div class="gal-item">
-              <div class="device"><img src="assets/proyecto-ventas-crm/ventas-confirmacion.png" alt="Resumen de venta antes de confirmar" loading="lazy" /></div>
-              <h4><span class="n">04</span>Resumen antes de confirmar</h4>
-              <p>Cliente, condiciones y costos organizados con íconos antes de generar el documento de venta.</p>
+              <div class="device"><img src="assets/proyecto-ventas-crm/ventas-confirmacion.png" alt="Resumen de venta antes de confirmar" data-i18n-alt="p3Flow4Alt" loading="lazy" /></div>
+              <h4><span class="n">04</span><span data-i18n="p3Flow4Title">Resumen antes de confirmar</span></h4>
+              <p data-i18n="p3Flow4Desc">Cliente, condiciones y costos organizados con íconos antes de generar el documento de venta.</p>
             </div>
             <div class="gal-item">
-              <div class="device"><img src="assets/proyecto-ventas-crm/agenda-dia.png" alt="Agenda por día con navegación entre fechas" loading="lazy" /></div>
-              <h4><span class="n">05</span>Agenda flexible</h4>
-              <p>Vista por día, semana o mes, con navegación simple entre fechas.</p>
+              <div class="device"><img src="assets/proyecto-ventas-crm/agenda-dia.png" alt="Agenda por día con navegación entre fechas" data-i18n-alt="p3Flow5Alt" loading="lazy" /></div>
+              <h4><span class="n">05</span><span data-i18n="p3Flow5Title">Agenda flexible</span></h4>
+              <p data-i18n="p3Flow5Desc">Vista por día, semana o mes, con navegación simple entre fechas.</p>
             </div>
             <div class="gal-item">
-              <div class="device"><img src="assets/proyecto-ventas-crm/cliente-ficha.png" alt="Ficha de cliente con mapa y contactos" loading="lazy" /></div>
-              <h4><span class="n">06</span>Ficha de cliente completa</h4>
-              <p>Datos, dirección con mapa y contactos con acciones directas (llamar, escribir, WhatsApp), todo en un solo lugar.</p>
+              <div class="device"><img src="assets/proyecto-ventas-crm/cliente-ficha.png" alt="Ficha de cliente con mapa y contactos" data-i18n-alt="p3Flow6Alt" loading="lazy" /></div>
+              <h4><span class="n">06</span><span data-i18n="p3Flow6Title">Ficha de cliente completa</span></h4>
+              <p data-i18n="p3Flow6Desc">Datos, dirección con mapa y contactos con acciones directas (llamar, escribir, WhatsApp), todo en un solo lugar.</p>
             </div>
           </div>
         </div>
@@ -839,7 +851,7 @@
   <footer>
     <div class="foot-inner">
       <div class="foot-name">Llinás</div>
-      <div class="foot-meta">© <span id="year"></span> Mauricio Llinás<br />Diseñador UX/UI · Santiago, Chile</div>
+      <div class="foot-meta">© <span id="year"></span> Mauricio Llinás<br /><span data-i18n="footerRole">Diseñador UX/UI · Santiago, Chile</span></div>
     </div>
   </footer>
 
@@ -887,6 +899,177 @@
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // ---------- i18n ----------
+    const I18N_EN = {
+      navAbout: "About", navProjects: "Projects", navExperience: "Experience", navContact: "Contact",
+      menuOpen: "Open menu", menuClose: "Close menu",
+      heroRole: "UX/UI Designer — Santiago, Chile", heroAvailable: "Available for new projects —",
+      heroTitle: 'Designing digital products <span class="g">for people and business.</span>',
+      heroDesc: '<strong>Senior UX/UI Designer</strong> specialized in ERP, CRM and HCM. Experienced in simplifying data and information into clear, usable products.',
+      heroCta: 'Let’s talk <span class="arw">→</span>',
+      portraitAlt: "Portrait of Mauricio Llinás", specialtyLabel: "Specialty —",
+      specialtyText: 'ERP, CRM, HCM data visualization and <span class="g">Legacy redesigns.</span>',
+      statYears: "Years", statSoftware: "Business software", statCert: "Certified",
+      secProfile: "Profile",
+      aboutBig: 'B2B software design, <span class="g">usable and clear.</span>',
+      about1: 'I’m a UX/UI designer with <strong>more than two decades</strong> of experience designing digital content and products for companies.',
+      about2: 'My career developed mainly at <strong>Softland</strong>, where I joined in 2005 as a graphic and web designer, working on the interfaces of ERP and Human Resources products, at a time when the UX role didn’t yet exist within the organization.',
+      about3: 'Starting in 2019 I began incorporating research, human-centered design and UX methodology into my work, formally taking on the role of <strong>UX/UI designer</strong> at the company and contributing to the evolution of complex products, scalable systems and data-driven dashboards.',
+      about4: 'My experience spans B2B, ERP, HCM and SaaS products, always focused on making complex systems easier to understand and helping people work more clearly and productively.',
+      about5: 'I hold certifications from the <strong>Interaction Design Foundation (IxDF)</strong> in UX/UI, interaction design and UX management.',
+      secSelected: "Selected work",
+      metaRole: "Role", metaProduct: "Product", metaScope: "Scope", metaStatus: "Status",
+      storyProblem: "The problem", storyProcess: "The process", storyResult: "The result",
+      viewCaseLabel: "View full case", viewCaseCta: 'View full case <span>→</span>',
+      statusProd: "In production", statusDev: "In development", statusPrototype: "Validated prototype",
+      before: "Before", after: "After", beforeAfterHeading: "Before → After",
+      flowHeading: "The flow, decision by decision", closeLabel: "Close",
+
+      p1Label: "Project 01", p1Title: "Sales Order Approval",
+      p1Sub: "From a legacy desktop module to a mobile experience inside Softland's CRM. The most requested improvement from clients, designed end to end.",
+      p1RoleV: "UX/UI Designer<br />Design decision lead", p1ProductV: "Softland CRM<br />Mobile App", p1ScopeV: "Research · UX · UI<br />Prototype",
+      p1Problem: 'Approving sales orders meant being tied to a desktop, in a <strong>dense and slow</strong> module: cramped tables, horizontal scrolling and one-by-one approval. In a client survey, bringing this function to mobile was the <strong>#1 requested improvement</strong> — Softland’s mobile CRM already existed, but didn’t include this key module.',
+      p1Process: 'I designed the module end to end, <strong>as the lead on all design decisions</strong>, starting from product-improvement research. I organized the mobile architecture around one question: <strong>what does the approver need to see to decide, and in what order.</strong> That’s how multiple approval, in-context credit status and the tabbed order detail were born.',
+      p1Result: 'It’s now <strong>built and in production</strong> inside Softland’s Mobile CRM. It directly answered the most requested client improvement and saw <strong>strong adoption and frequent use</strong>.',
+      p1Alt1: "Mobile approval list", p1Alt2: "Customer credit status",
+      p1FullCaseLabel: "Project 01 · Full case",
+      p1CaseSub: "The complete redesign: from the legacy desktop module to the new mobile experience in Softland's CRM.",
+      p1BeforeCaption: "Legacy desktop — dense and one-by-one",
+      p1LegacyAlt1: "Legacy: sales order approval with reason popup", p1LegacyAlt2: "Legacy: sales order margin grid", p1LegacyAlt3: "Legacy: pre-filter screen",
+      p1AfterCaption: "Mobile — list with multiple approval", p1AfterAlt: "New mobile list for sales order approval",
+      p1Flow1Title: "Tabbed detail", p1Flow1Desc: "I split the information into Products, Overall Margin and Totals. Goodbye to the dense, horizontally-scrolling legacy grid.", p1Flow1Alt: "Order detail in tabs",
+      p1Flow2Title: "Margins at a glance", p1Flow2Desc: "Key margins highlighted in green, to approve with judgment and speed.", p1Flow2Alt: "Order margins highlighted",
+      p1Flow3Title: "Drill-down to product", p1Flow3Desc: "From Products you can drill down to each item's margin without losing context.", p1Flow3Alt: "Margin detail by product",
+      p1Flow4Title: "Credit in context", p1Flow4Desc: "The approver sees balance, credit line and overdraft (in red) without leaving the flow. An informed decision, not a blind one.",
+      p1Flow5Title: "Search, sort, filter", p1Flow5Desc: "Finding the right order among hundreds, in seconds.", p1Flow5Alt: "Search, sort and filters",
+      p1Flow6Title: "Confirmation with comments", p1Flow6Desc: "A secure close for bulk approval, with room to justify it.", p1Flow6Alt: "Multiple approval confirmation",
+      p1ModalAria: "Full case: Sales Order Approval",
+
+      p2Label: "Project 02", p2Title: 'GDL — Document Management &amp; Recruitment',
+      p2Sub: "An HCM system designed from scratch to bring order, traceability and control to an employee's entire document lifecycle — and to the talent recruitment process.",
+      p2RoleV: "Lead UX/UI Designer<br />(team of 3 designers)", p2ProductV: "Enterprise HCM<br />platform", p2ScopeV: "Research · UX · UI<br />Design System",
+      p2Problem: 'Each employee’s document lifecycle —from hiring to offboarding— lived <strong>scattered, with no real traceability or control</strong>. It lacked order, accessibility and, above all, <strong>an audit trail for every stage</strong> to meet increasingly demanding standards and certifications.',
+      p2Process: 'I led the design of these two modules within an HCM team of <strong>3 designers</strong>, supported by an extended team of 4 people in <strong>daily sprints across Colombia, Spain and Chile</strong>, under corporate design direction. Every flow was validated directly with <strong>HR teams in all three countries</strong>.',
+      p2Result: 'A <strong>4-stage model</strong> (Hiring, Onboarding, Employment, Offboarding) that organizes the entire document lifecycle, with full audit trail and traceability — plus a <strong>kanban-style recruitment pipeline</strong> that professionalizes hiring. Validated with HR teams in Colombia, Spain and Chile.',
+      p2Alt1: "Document management dashboard",
+      p2FullCaseLabel: "Project 02 · Full case",
+      p2CaseSub: "An HCM system designed from scratch: order, traceability and document control for the entire employee lifecycle, plus a professional talent-recruitment pipeline.",
+      docManagementHeading: "Document Management", recruitmentHeading: "Recruitment",
+      p2Shot1Title: "General overview", p2Shot1Desc: "A view of the entire document lifecycle —hiring, onboarding, employment and offboarding— with real-time alerts and document volume.", p2Shot1Alt: "General panel of the document lifecycle",
+      p2Shot2Title: "Stage-by-stage detail", p2Shot2Desc: "Each stage has its own panel — here, Hiring: complete files, missing critical documentation and contracts pending signature. The same pattern repeats across Onboarding, Employment and Offboarding.", p2Shot2Alt: "Dashboard for the hiring stage",
+      p2Shot3Title: "Operations and control", p2Shot3Desc: "All pending documents prioritized by urgency —critical, needs attention, no attention needed— so nothing gets lost among hundreds of files.", p2Shot3Alt: "Operations and control of pending documents",
+      p2Shot4Title: "Search and accessibility", p2Shot4Desc: "Find any document by employee or type, in seconds — the accessibility the scattered process never had.", p2Shot4Alt: "Document search by employee",
+      p2Shot5Title: "Audit and traceability", p2Shot5Desc: "Every action gets logged: who, when and what changed. The foundation for meeting the most demanding standards and certifications.", p2Shot5Alt: "Audit and traceability",
+      p2Shot6Title: "Traceability in detail", p2Shot6Desc: "Every event can be audited down to the exact document: identification, previous and current status, reason for the change.", p2Shot6Alt: "Detail of an audit event",
+      p2Shot7Title: "Recruitment processes", p2Shot7Desc: "All active recruitment processes, with their stages and candidate progress visible at a glance.", p2Shot7Alt: "Active recruitment processes",
+      p2Shot8Title: "Stage-based pipeline", p2Shot8Desc: "From resume screening to final selection, on a kanban board that places each candidate in their stage.", p2Shot8Alt: "Kanban pipeline for a recruitment process",
+      p2Shot9Title: "Candidate evaluation", p2Shot9Desc: "Killer questions, activity and team comments, all centralized in each candidate's profile.", p2Shot9Alt: "Evaluation of a candidate",
+      p2Shot10Title: "Candidate documents", p2Shot10Desc: "The same document-management logic applied to recruitment: request, upload and control files without leaving the flow.", p2Shot10Alt: "Candidate documents",
+      p2ModalAria: "Full case: GDL — Document Management and Recruitment",
+
+      p3Label: "Project 03", p3Title: "Sales CRM Mobile",
+      p3Sub: "Complete redesign of the field sales app: from an inconsistent, confusing experience to a clear flow validated with real users.",
+      p3RoleV: "UX/UI Designer<br />(team project)", p3ProductV: "Softland CRM<br />Sales Mobile", p3ScopeV: "Research · UX Writing<br />UI · Testing",
+      p3Problem: 'Users found the app <strong>hard to use and poorly designed</strong>: visual inconsistencies between screens and <strong>confusing UX writing</strong>, with ambiguous labels that didn’t guide the salesperson through the sales flow.',
+      p3Process: 'We redesigned the entire application as a team, screen by screen, reorganizing the visual hierarchy and rewriting the interface language. Every flow was <strong>tested directly with users and stakeholders</strong> who knew the app in depth.',
+      p3Result: 'The prototype was <strong>validated with users and stakeholders</strong>, who confirmed a <strong>clearer, faster and easier to use</strong> experience than the previous version.',
+      p3Alt1: "App home screen with quick actions", p3Alt2: "Product catalog with real photos",
+      p3FullCaseLabel: "Project 03 · Full case",
+      p3CaseSub: "The complete redesign: from an inconsistent, confusing app to a clear sales flow, validated with users and stakeholders.",
+      p3BeforeCaption: "Inconsistent and confusing",
+      p3LegacyAlt1: "Legacy: empty home screen with no quick actions", p3LegacyAlt2: "Legacy: catalog with broken images and zero prices",
+      p3AfterCaption: "Clear and action-oriented", p3AfterAlt2: "New catalog with real photos and clear prices",
+      p3Flow1Title: "Catalog with real context", p3Flow1Desc: "Real photos, visible promotions and clear prices — no more broken placeholders or $0 products.", p3Flow1Alt: "Catalog with real photos and promotions",
+      p3Flow2Title: "Customers with context", p3Flow2Desc: "Favorites, city and direct access to editing, instead of a flat list with no hierarchy.", p3Flow2Alt: "Customer list with favorites and city",
+      p3Flow3Title: "Prioritized commitments", p3Flow3Desc: "Overdue and pending items separated at a glance, with clear filters by type.", p3Flow3Alt: "Commitments filtered by status",
+      p3Flow4Title: "Summary before confirming", p3Flow4Desc: "Customer, terms and costs organized with icons before generating the sales document.", p3Flow4Alt: "Sales summary before confirming",
+      p3Flow5Title: "Flexible agenda", p3Flow5Desc: "Day, week or month view, with simple navigation between dates.", p3Flow5Alt: "Day agenda with date navigation",
+      p3Flow6Title: "Complete customer profile", p3Flow6Desc: "Details, address with map and contacts with direct actions (call, message, WhatsApp), all in one place.", p3Flow6Alt: "Customer profile with map and contacts",
+      p3ModalAria: "Full case: Sales CRM Mobile",
+
+      secTrajectory: "Track record",
+      exp1Title: "UX/UI Designer", exp1Desc: "Design and prototyping in Figma, scalable design systems, data-intensive dashboards and simplification of complex flows in enterprise software (CRM, ERP, HCM, SaaS).",
+      exp2Title: "Senior Web &amp; Graphic Designer", exp2Desc: "Identity and web interface development for customer support and continuous improvement. Supported development in planning interfaces for management, ERP and HR systems.",
+      exp3Title: "Graphic and web designer", exp3Desc: "Graphic and web design for institutional projects and independent clients.",
+      exp4Title: "Multimedia designer", exp4Desc: "E-learning course design, virtual campus graphics and animations.",
+
+      skillsTitle: "Tools &amp; Training", secCapabilities: "Capabilities",
+      ctSpecialties: "Specialties",
+      tagsList: '<span>UX/UI Design</span><span>Figma</span><span>Prototyping</span><span>Design Systems</span><span>Data-Intensive Dashboards</span><span>B2B Flows</span><span>Mobile Design</span><span>POS Systems</span><span>AI Applied to Design</span><span>Interaction Design</span>',
+      ctEducation: "Education",
+      edu1: "UNIACC — Audiovisual Communications", edu2: "Duoc UC — Digital Graphic Design", edu3: "IPLA — Multimedia Systems Production",
+
+      ctCertifications: "Certifications", certsCountLabel: "Certifications<br />2022 — 2026",
+
+      secConverse: "Let’s talk", contactQuestion: "Have a project where something complex needs to become simple?",
+      cvDownloadCta: 'Download CV <span class="arw">↓</span>',
+      clinkPhone: "Phone", ixdfProfileValue: "IxDF Profile", clinkLocation: "Location",
+
+      footerRole: "UX/UI Designer · Santiago, Chile",
+    };
+
+    const PAGE_META = {
+      es: { title: "Mauricio Llinás — Diseñador UX/UI Senior", desc: "Mauricio Llinás — Diseñador UX/UI Senior. 21 años convirtiendo software empresarial complejo (ERP · CRM · HCM) en experiencias claras y usables." },
+      en: { title: "Mauricio Llinás — Senior UX/UI Designer", desc: "Mauricio Llinás — Senior UX/UI Designer. 21 years turning complex enterprise software (ERP · CRM · HCM) into clear, usable experiences." },
+    };
+
+    const MONTHS_EN = { "ene.":"Jan","feb.":"Feb","mar.":"Mar","abr.":"Apr","may.":"May","jun.":"Jun","jul.":"Jul","ago.":"Aug","sept.":"Sep","oct.":"Oct","nov.":"Nov","dic.":"Dec" };
+
+    // Guarda el contenido original en español antes de aplicar cualquier traducción
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.dataset.i18nEs = el.innerHTML; });
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.dataset.i18nAltEs = el.getAttribute('alt'); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.dataset.i18nAriaEs = el.getAttribute('aria-label'); });
+    document.querySelectorAll('.cert-meta').forEach(el => { el.dataset.certEs = el.textContent; });
+
+    const langButtons = document.querySelectorAll('.lang-switch button');
+    const cvDownload = document.getElementById('cvDownload');
+
+    function applyLang(lang) {
+      document.documentElement.lang = lang;
+      document.title = PAGE_META[lang].title;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', PAGE_META[lang].desc);
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        el.innerHTML = lang === 'es' ? el.dataset.i18nEs : (I18N_EN[key] ?? el.dataset.i18nEs);
+      });
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        const key = el.dataset.i18nAlt;
+        el.setAttribute('alt', lang === 'es' ? el.dataset.i18nAltEs : (I18N_EN[key] ?? el.dataset.i18nAltEs));
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        const key = el.dataset.i18nAria;
+        el.setAttribute('aria-label', lang === 'es' ? el.dataset.i18nAriaEs : (I18N_EN[key] ?? el.dataset.i18nAriaEs));
+      });
+      document.querySelectorAll('.cert-meta').forEach(el => {
+        if (lang === 'es') { el.textContent = el.dataset.certEs; return; }
+        let text = el.dataset.certEs;
+        Object.keys(MONTHS_EN).forEach(es => { text = text.replace(es, MONTHS_EN[es]); });
+        el.textContent = text;
+      });
+
+      if (cvDownload) {
+        const file = lang === 'en' ? 'CV-Mauricio-Llinas-EN.pdf' : 'CV-Mauricio-Llinas.pdf';
+        cvDownload.setAttribute('href', file);
+        cvDownload.setAttribute('download', file);
+      }
+
+      langButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
+      try { localStorage.setItem('siteLang', lang); } catch (e) {}
+    }
+
+    function detectLang() {
+      let saved = null;
+      try { saved = localStorage.getItem('siteLang'); } catch (e) {}
+      if (saved === 'es' || saved === 'en') return saved;
+      const browserLang = (navigator.language || navigator.userLanguage || 'es').toLowerCase();
+      return browserLang.startsWith('es') ? 'es' : 'en';
+    }
+
+    langButtons.forEach(btn => btn.addEventListener('click', () => applyLang(btn.dataset.lang)));
+    applyLang(detectLang());
   </script>
 </body>
 </html>
