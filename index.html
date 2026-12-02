@@ -353,8 +353,6 @@
     .contact .big-mail { font-family:'Figtree',sans-serif; font-weight: 650; font-size: clamp(1.6rem, 6vw, 4rem); letter-spacing: -0.02em; display: inline-block; margin: 1.5rem 0; line-height: 1; border-bottom: 2px solid #fff; padding-bottom: .3rem; transition: color .2s, border-color .2s; }
     .contact .big-mail:hover { color: var(--grey); border-color: var(--grey); }
     button.big-mail { background: none; border-left: 0; border-right: 0; border-top: 0; color: inherit; font: inherit; cursor: pointer; text-align: left; font-family: 'Figtree', sans-serif; font-weight: 650; font-size: clamp(1.6rem, 6vw, 4rem); letter-spacing: -0.04em; line-height: 1; }
-    .copy-chip { display: inline-block; vertical-align: middle; margin-left: .9rem; padding: .35rem .8rem; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; font-size: .8rem; font-weight: 600; letter-spacing: 0; line-height: 1.2; transform: translateY(-.15em); }
-    button.big-mail:hover .copy-chip { background: #fff; color: var(--ink); }
     button.big-mail:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
     /* Aviso visual al copiar */
     .toast { position: fixed; left: 50%; bottom: clamp(1.2rem, 4vh, 2.2rem); z-index: 400; transform: translate(-50%, 24px); opacity: 0; pointer-events: none; display: inline-flex; align-items: center; gap: .6rem; background: var(--ink); color: #fff; padding: .85rem 1.3rem; border-radius: 999px; font-size: .9rem; font-weight: 600; box-shadow: 0 14px 40px rgba(0,0,0,.28); transition: opacity .25s, transform .25s; }
@@ -807,7 +805,7 @@
       <div class="sline inv reveal"><span class="seg"></span></div>
       <div class="reveal" style="margin-top:2rem;">
         <div class="lbl" style="color:var(--grey);" data-i18n="contactQuestion">¿Tienes un proyecto donde lo complejo deba volverse simple?</div><br />
-        <button type="button" class="big-mail" id="copyEmail" data-copy="mauroll@gmail.com" aria-label="Copiar correo" data-i18n-aria="copyEmailAria">mauroll@gmail.com<span class="copy-chip" data-i18n="copyChip">Copiar</span></button>
+        <button type="button" class="big-mail" id="copyEmail" data-copy="mauroll@gmail.com" aria-label="Copiar correo" data-i18n-aria="copyEmailAria">mauroll@gmail.com</button>
         <div>
           <a href="CV-Mauricio-Llinas.pdf" download="CV-Mauricio-Llinas.pdf" class="pill light" id="cvDownload" data-i18n="cvDownloadCta">Descargar CV <span class="arw">↓</span></a>
         </div>
@@ -1094,7 +1092,7 @@
       heroTitle: 'Designing digital products <span class="g">for people and business.</span>',
       heroDesc: '<strong>Senior UX/UI Designer</strong> specialized in ERP, CRM and HCM. Experienced in simplifying data and information into clear, usable products.',
       logosLabel: "Companies I've worked with", logosAria: "Companies",
-      copyChip: "Copy", copyEmailAria: "Copy email address", copiedToast: "Email copied to clipboard",
+      copyEmailAria: "Copy email address", copiedToast: "Email copied to clipboard",
       portraitAlt: "Portrait of Mauricio Llinás", specialtyLabel: "Specialty —",
       specialtyText: 'ERP, CRM, HCM data visualization and <span class="g">Legacy redesigns.</span>',
       statYears: "Years", statSoftware: "Business software", statCert: "Certified",
