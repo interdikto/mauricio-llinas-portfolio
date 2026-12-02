@@ -352,6 +352,14 @@
     .contact .sec-head h2 { color: #fff; }
     .contact .big-mail { font-family:'Figtree',sans-serif; font-weight: 650; font-size: clamp(1.6rem, 6vw, 4rem); letter-spacing: -0.02em; display: inline-block; margin: 1.5rem 0; line-height: 1; border-bottom: 2px solid #fff; padding-bottom: .3rem; transition: color .2s, border-color .2s; }
     .contact .big-mail:hover { color: var(--grey); border-color: var(--grey); }
+    button.big-mail { background: none; border-left: 0; border-right: 0; border-top: 0; color: inherit; font: inherit; cursor: pointer; text-align: left; font-family: 'Figtree', sans-serif; font-weight: 650; font-size: clamp(1.6rem, 6vw, 4rem); letter-spacing: -0.04em; line-height: 1; }
+    .copy-chip { display: inline-block; vertical-align: middle; margin-left: .9rem; padding: .35rem .8rem; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; font-size: .8rem; font-weight: 600; letter-spacing: 0; line-height: 1.2; transform: translateY(-.15em); }
+    button.big-mail:hover .copy-chip { background: #fff; color: var(--ink); }
+    button.big-mail:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
+    /* Aviso visual al copiar */
+    .toast { position: fixed; left: 50%; bottom: clamp(1.2rem, 4vh, 2.2rem); z-index: 400; transform: translate(-50%, 24px); opacity: 0; pointer-events: none; display: inline-flex; align-items: center; gap: .6rem; background: var(--ink); color: #fff; padding: .85rem 1.3rem; border-radius: 999px; font-size: .9rem; font-weight: 600; box-shadow: 0 14px 40px rgba(0,0,0,.28); transition: opacity .25s, transform .25s; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .toast .ok { width: 20px; height: 20px; border-radius: 50%; background: #2F9E5B; display: inline-flex; align-items: center; justify-content: center; font-size: .72rem; line-height: 1; }
     .clinks { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1.2rem 2rem; margin-top: 2.5rem; }
     .clinks a { display: flex; flex-direction: column; gap: .3rem; padding-bottom: .7rem; border-bottom: 1px solid rgba(255,255,255,.2); transition: border-color .25s; }
     .clinks a:hover { border-color: #fff; }
@@ -547,7 +555,6 @@
         <h1 class="reveal" data-i18n="heroTitle">Diseño de productos digitales <span class="g">para las personas y el negocio.</span></h1>
         <p class="hero2-desc reveal" data-i18n="heroDesc"><strong>Diseñador UX/UI Senior</strong> especializado en ERP, CRM y HCM. Experiencia simplificando datos e información para crear productos claros y usables.</p>
         <div class="hero2-cta reveal">
-          <a href="#contacto" class="pill" data-i18n="heroCta">Conversemos <span class="arw">→</span></a>
           <a href="CV-Mauricio-Llinas.pdf" download="CV-Mauricio-Llinas.pdf" class="pill light cv-link" data-i18n="cvDownloadCta">Descargar CV <span class="arw">↓</span></a>
         </div>
       </div>
@@ -800,7 +807,7 @@
       <div class="sline inv reveal"><span class="seg"></span></div>
       <div class="reveal" style="margin-top:2rem;">
         <div class="lbl" style="color:var(--grey);" data-i18n="contactQuestion">¿Tienes un proyecto donde lo complejo deba volverse simple?</div><br />
-        <a href="mailto:mauroll@gmail.com" class="big-mail">mauroll@gmail.com</a>
+        <button type="button" class="big-mail" id="copyEmail" data-copy="mauroll@gmail.com" aria-label="Copiar correo" data-i18n-aria="copyEmailAria">mauroll@gmail.com<span class="copy-chip" data-i18n="copyChip">Copiar</span></button>
         <div>
           <a href="CV-Mauricio-Llinas.pdf" download="CV-Mauricio-Llinas.pdf" class="pill light" id="cvDownload" data-i18n="cvDownloadCta">Descargar CV <span class="arw">↓</span></a>
         </div>
@@ -1086,8 +1093,8 @@
       heroRole: "UX/UI Designer — Santiago, Chile", heroAvailable: "Available for new projects",
       heroTitle: 'Designing digital products <span class="g">for people and business.</span>',
       heroDesc: '<strong>Senior UX/UI Designer</strong> specialized in ERP, CRM and HCM. Experienced in simplifying data and information into clear, usable products.',
-      heroCta: 'Let’s talk <span class="arw">→</span>',
       logosLabel: "Companies I've worked with", logosAria: "Companies",
+      copyChip: "Copy", copyEmailAria: "Copy email address", copiedToast: "Email copied to clipboard",
       portraitAlt: "Portrait of Mauricio Llinás", specialtyLabel: "Specialty —",
       specialtyText: 'ERP, CRM, HCM data visualization and <span class="g">Legacy redesigns.</span>',
       statYears: "Years", statSoftware: "Business software", statCert: "Certified",
@@ -1253,8 +1260,45 @@
       return browserLang.startsWith('es') ? 'es' : 'en';
     }
 
+    // Copiar correo + aviso visual
+    let toastTimer;
+    function showToast() {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+    async function copyText(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+      } catch (e) {}
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:-1000px;opacity:0;';
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+    document.querySelectorAll('[data-copy]').forEach(el => {
+      el.addEventListener('click', () => {
+        showToast();   // aviso inmediato
+        const t = document.getElementById('toastText');
+        const timeout = new Promise(res => setTimeout(() => res(false), 1500));
+        Promise.race([copyText(el.dataset.copy), timeout]).then(ok => {
+          if (ok || !t) return;
+          t.removeAttribute('data-i18n');          // no se pudo copiar: mostrar la dirección para copiarla a mano
+          t.textContent = el.dataset.copy;
+          setTimeout(() => { t.setAttribute('data-i18n', 'copiedToast'); applyLang(document.documentElement.lang === 'en' ? 'en' : 'es'); }, 2600);
+        });
+      });
+    });
+
     langButtons.forEach(btn => btn.addEventListener('click', () => applyLang(btn.dataset.lang)));
     applyLang(detectLang());
   </script>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="ok" aria-hidden="true">✓</span><span id="toastText" data-i18n="copiedToast">Correo copiado al portapapeles</span></div>
 </body>
 </html>
