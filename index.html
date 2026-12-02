@@ -411,8 +411,9 @@
     .hero2 h1 .g { color: inherit; }
     .hero2-desc { margin-top: clamp(1.2rem, 3vh, 1.8rem); max-width: 44ch; color: var(--grey-2); font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.5; }
     .hero2-desc strong { color: var(--ink); font-weight: 650; }
-    .hero2-skills { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: clamp(1rem, 2.4vh, 1.4rem); max-width: 40rem; }
-    .hero2-skills span { font-size: .78rem; font-weight: 600; color: var(--ink-2); padding: .42rem .85rem; border-radius: 999px; border: 1px solid rgba(14,14,14,.2); background: rgba(255,255,255,.35); }
+    .hero2-skills { margin-top: clamp(1rem, 2.4vh, 1.4rem); max-width: 40rem; font-size: .9rem; font-weight: 400; line-height: 1.7; color: var(--grey-2); }
+    .hero2-skills span { display: inline; font-weight: 400; }
+    .hero2-skills span + span::before { content: "·"; margin: 0 .55rem; color: var(--grey); }
     .hero2-cta { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: clamp(1.4rem, 3.5vh, 2.2rem); }
     .hero2-side { align-self: stretch; display: flex; flex-direction: row; align-items: flex-end; justify-content: flex-end; gap: clamp(1.2rem, 3vw, 2.6rem); position: relative; z-index: 1; }
     .hero2-stats { display: flex; flex-direction: column; gap: clamp(1rem, 2.4vh, 1.6rem); padding: 0 0 clamp(2.2rem, 7vh, 4rem) clamp(1rem, 2vw, 1.5rem); border-left: 1px solid rgba(14,14,14,.16); flex: none; position: relative; z-index: 2; }
