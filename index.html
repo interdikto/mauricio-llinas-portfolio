@@ -314,6 +314,11 @@
     .exp h4 { font-family:'Archivo',sans-serif; font-weight: 800; font-size: 1.35rem; letter-spacing: -0.01em; }
     .exp .co { color: var(--grey); font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; margin: .25rem 0 .6rem; }
     .exp p { color: var(--grey-2); font-size: .95rem; max-width: 64ch; }
+    .exp-b { list-style: none; max-width: 64ch; }
+    .exp-b li { color: var(--grey-2); font-size: .95rem; padding-left: 1.1rem; position: relative; margin-bottom: .55rem; }
+    .exp-b li::before { content: '—'; position: absolute; left: 0; color: var(--grey); }
+    .exp-b li strong { color: var(--ink); font-weight: 700; }
+    .exp-sub { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); padding: 2.2rem 0 .9rem; }
 
     /* Skills / formación */
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); }
@@ -435,10 +440,9 @@
           <p class="big" data-i18n="aboutBig">Diseño de software B2B <span class="g">usable y claro.</span></p>
         </div>
         <div class="reveal">
-          <p data-i18n="about1">Soy diseñador UX/UI con <strong>más de dos décadas</strong> de experiencia diseñando contenido y productos digitales para empresas.</p>
-          <p data-i18n="about2">Mi carrera se ha desarrollado principalmente en <strong>una empresa de software de gestión</strong>, donde llegué en 2005 como diseñador gráfico y web, trabajando en las interfaces de productos ERP y de Recursos Humanos, en una época en que el rol de UX todavía no formaba parte de la organización.</p>
-          <p data-i18n="about3">A partir de 2019 comencé a incorporar research, diseño centrado en las personas y metodología UX a mi trabajo, asumiendo formalmente el rol de <strong>diseñador UX/UI</strong> en la compañía y participando en la evolución de productos complejos, sistemas escalables y dashboards orientados a datos.</p>
-          <p data-i18n="about4">Mi experiencia combina productos B2B, ERP, HCM y SaaS, con foco siempre en hacer más comprensibles los sistemas complejos y ayudar a las personas a trabajar de manera más clara y productiva.</p>
+          <p data-i18n="about1">Diseñador UX/UI con <strong>7 años de especialización</strong> y <strong>+13 de experiencia previa</strong> en diseño digital, multimedia y web.</p>
+          <p data-i18n="about2">Trayectoria reciente en <strong>software empresarial de gestión, ERP y dashboards</strong>, en web, desktop y mobile. Participación de punta a punta en el diseño de productos de uso complejo, en colaboración con negocio y desarrollo, integrando equipos corporativos remotos en Chile, Colombia y España.</p>
+          <p data-i18n="about3">Uso avanzado de <strong>Figma</strong>, tokens, variables, componentes y prototipado. Integro herramientas de IA (Figma AI, Claude Code) en el proceso de diseño, bajo mi criterio humano.</p>
           <p data-i18n="about5">He obtenido certificaciones de la <strong>Interaction Design Foundation (IxDF)</strong> en UX/UI, diseño de interacción y gestión de UX.</p>
         </div>
       </div>
@@ -471,8 +475,8 @@
 
         <div class="pj-story">
           <div class="b"><div class="l"><span class="i">01</span><h4 data-i18n="storyProblem">El problema</h4></div><p data-i18n="p1Problem">Aprobar notas de venta obligaba a estar frente al PC, en un módulo de escritorio <strong>denso y lento</strong>: tablas apretadas, scroll horizontal y aprobación una por una. En una encuesta a clientes, llevar esta función al móvil fue la <strong>mejora #1 solicitada</strong> — el CRM mobile de la empresa ya existía, pero no incluía este módulo clave.</p></div>
-          <div class="b"><div class="l"><span class="i">02</span><h4 data-i18n="storyProcess">El proceso</h4></div><p data-i18n="p1Process">Diseñé el módulo de punta a punta, <strong>como líder a cargo de las decisiones de diseño</strong>, a partir del research de mejora del producto. Ordené la arquitectura móvil en torno a una pregunta: <strong>qué necesita ver el aprobador para decidir, y en qué orden.</strong> De ahí nacieron la aprobación múltiple, el estado de crédito en contexto y el detalle de la nota en pestañas.</p></div>
-          <div class="b"><div class="l"><span class="i">03</span><h4 data-i18n="storyResult">El resultado</h4></div><p data-i18n="p1Result">Hoy está <strong>desarrollado y en producción</strong> dentro del CRM Mobile de la empresa. Respondió directamente a la mejora más pedida por los clientes y tuvo <strong>muy buena adopción y uso frecuente</strong>.</p></div>
+          <div class="b"><div class="l"><span class="i">02</span><h4 data-i18n="storyProcess">El proceso</h4></div><p data-i18n="p1Process">El módulo se diseñó de punta a punta, <strong>con responsabilidad sobre las decisiones de diseño</strong>, a partir del research de mejora del producto. La arquitectura móvil se ordenó en torno a una pregunta: <strong>qué necesita ver el aprobador para decidir, y en qué orden.</strong> De ahí nacieron la aprobación múltiple, el estado de crédito en contexto y el detalle de la nota en pestañas.</p></div>
+          <div class="b"><div class="l"><span class="i">03</span><h4 data-i18n="storyResult">El resultado</h4></div><p data-i18n="p1Result">Hoy está <strong>desarrollado y en producción</strong> dentro del CRM Mobile de la empresa, usado por más de 3.000 empresas clientes. Respondió directamente a la mejora más pedida por los clientes y tuvo <strong>muy buena adopción y uso frecuente</strong>.</p></div>
         </div>
 
         <!-- Teaser: 3 mockups pequeños → modal con el caso completo -->
@@ -501,7 +505,7 @@
 
         <div class="pj-story">
           <div class="b"><div class="l"><span class="i">01</span><h4 data-i18n="storyProblem">El problema</h4></div><p data-i18n="p2Problem">El ciclo de vida documental de cada colaborador —desde la contratación hasta la desvinculación— vivía <strong>disperso, sin trazabilidad ni control real</strong>. Faltaba orden, accesibilidad y, sobre todo, <strong>auditoría de cada etapa</strong> para cumplir estándares y certificaciones cada vez más exigentes.</p></div>
-          <div class="b"><div class="l"><span class="i">02</span><h4 data-i18n="storyProcess">El proceso</h4></div><p data-i18n="p2Process">Lideré el diseño de estos dos módulos dentro de un equipo HCM de <strong>3 diseñadores</strong>, con apoyo de un equipo ampliado de 4 personas en <strong>sprints diarios entre Colombia, España y Chile</strong>, bajo dirección de diseño corporativa. Cada flujo se validó directamente con <strong>RRHH de los tres países</strong>.</p></div>
+          <div class="b"><div class="l"><span class="i">02</span><h4 data-i18n="storyProcess">El proceso</h4></div><p data-i18n="p2Process">Diseño de estos dos módulos, como diseñador líder dentro de un equipo HCM de <strong>3 diseñadores</strong>, con apoyo de un equipo ampliado de 4 personas en <strong>sprints diarios entre Colombia, España y Chile</strong>, bajo dirección de diseño corporativa. Cada flujo se validó directamente con <strong>RRHH de los tres países</strong>.</p></div>
           <div class="b"><div class="l"><span class="i">03</span><h4 data-i18n="storyResult">El resultado</h4></div><p data-i18n="p2Result">Un modelo de <strong>4 etapas</strong> (Contratación, Onboarding, Vida Laboral, Desvinculación) que ordena todo el ciclo documental, con auditoría y trazabilidad completa — y un <strong>pipeline de selección tipo kanban</strong> que profesionaliza el reclutamiento. Validado con RRHH de Colombia, España y Chile.</p></div>
         </div>
 
@@ -562,10 +566,23 @@
         <div class="meta"><div class="num">[03]</div><div class="lbl muted" data-i18n="secTrajectory">Trayectoria</div></div>
       </div>
 
-      <div class="exp reveal"><div class="yr">2019 — 2026</div><div><h4 data-i18n="exp1Title">Diseñador UX/UI</h4><div class="co">Softland · Santiago</div><p data-i18n="exp1Desc">Diseño y prototipado en Figma, sistemas de diseño escalables, dashboards intensivos en datos y simplificación de flujos complejos en software empresarial (CRM, ERP, HCM, SaaS).</p></div></div>
-      <div class="exp reveal"><div class="yr">2005 — 2019</div><div><h4 data-i18n="exp2Title">Diseñador Web &amp; Gráfico Senior</h4><div class="co">Grupo Softland · Santiago</div><p data-i18n="exp2Desc">Identidad y desarrollo de interfaces web para atención a clientes y mejora continua. Apoyo a desarrollo en la planificación de interfaces de los sistemas de gestión, ERP y Recursos Humanos.</p></div></div>
-      <div class="exp reveal"><div class="yr">2003 — 2005</div><div><h4 data-i18n="exp3Title">Diseñador gráfico y web</h4><div class="co">SENCE · Freelance</div><p data-i18n="exp3Desc">Diseño gráfico y web para proyectos institucionales y clientes independientes.</p></div></div>
-      <div class="exp reveal"><div class="yr">2000 — 2002</div><div><h4 data-i18n="exp4Title">Diseñador multimedia</h4><div class="co">Telefónica Chile</div><p data-i18n="exp4Desc">Diseño de cursos e-Learning, gráfica para campus virtuales y animaciones.</p></div></div>
+      <div class="exp reveal"><div class="yr">2019 — 2026</div><div><h4 data-i18n="exp1Title">Diseñador UX/UI Senior — Grupo Softland</h4><div class="co">Santiago, Chile</div>
+        <ul class="exp-b">
+          <li data-i18n="exp1b1">Rediseño de punta a punta de <strong>Aprobación de Notas de Venta</strong>: del módulo legacy de escritorio a la app móvil del CRM, usado por más de 3.000 empresas clientes. Mejora #1 solicitada por los clientes; hoy en producción, con buena adopción y uso frecuente.</li>
+          <li data-i18n="exp1b2"><strong>Plataforma HCM</strong> de gestión documental y selección de personal, como diseñador líder en un equipo de 3, con sprints ágiles entre Chile, Colombia y España. Flujos validados con equipos de RR.HH. de los tres países.</li>
+          <li data-i18n="exp1b3">Rediseño en equipo de la app <strong>Ventas CRM Mobile</strong>, incluida la jerarquía visual y el UX writing; prototipo validado con usuarios y stakeholders.</li>
+          <li data-i18n="exp1b4">Componentes y librerías en Figma que dan consistencia a productos ERP, CRM y HCM, y dashboards con alta densidad de datos.</li>
+          <li data-i18n="exp1b5">Trabajo coordinado con desarrollo y producto, con handoff (especificaciones, estados y prototipos).</li>
+        </ul></div></div>
+      <div class="exp reveal"><div class="yr">2005 — 2019</div><div><h4 data-i18n="exp2Title">Diseñador Gráfico &amp; Web — Softland Chile</h4><div class="co">Santiago, Chile</div>
+        <ul class="exp-b">
+          <li data-i18n="exp2b1">Componentes gráficos para las interfaces de los módulos ERP y de Recursos Humanos, con apoyo a desarrollo en su planificación visual, antes de que existiera el rol de UX en la empresa.</li>
+          <li data-i18n="exp2b2">Branding, mantención del sitio web, mailings y material de marketing de la compañía y sus productos.</li>
+        </ul></div></div>
+
+      <div class="exp-sub reveal" data-i18n="expPrior">Experiencia previa</div>
+      <div class="exp reveal"><div class="yr" aria-hidden="true"></div><div><h4 data-i18n="exp4Title">Diseñador Multimedia — Telefónica Chile</h4><div class="co">Chile</div><p data-i18n="exp4Desc">Cursos e-learning, gráfica para campus virtuales y animaciones.</p></div></div>
+      <div class="exp reveal"><div class="yr" aria-hidden="true"></div><div><h4 data-i18n="exp3Title">Diseñador Gráfico &amp; Web — SENCE</h4><div class="co">Chile</div><p data-i18n="exp3Desc">Diseño gráfico y web para proyectos institucionales y clientes independientes.</p></div></div>
     </div>
   </section>
 
@@ -580,15 +597,20 @@
         <div class="reveal">
           <div class="ct" data-i18n="ctSpecialties">Especialidades</div>
           <div class="tags" style="gap:.6rem;" data-i18n="tagsList">
-            <span>Diseño UX/UI</span><span>Figma</span><span>Prototipado</span><span>Sistemas de diseño</span><span>Dashboards data-intensive</span><span>Flujos B2B</span><span>Diseño móvil</span><span>Sistemas POS</span><span>IA aplicada al diseño</span><span>Diseño de interacción</span>
+            <span>Diseño UX/UI</span><span>Figma</span><span>Prototipado</span><span>Design systems</span><span>Variables y tokens</span><span>Componentes</span><span>Dashboards data-intensive</span><span>Flujos B2B</span><span>Diseño móvil y responsive</span><span>UX writing</span><span>Arquitectura de información</span><span>Pruebas de usabilidad</span><span>Metodologías ágiles</span><span>Handoff a desarrollo</span><span>Photoshop</span><span>Illustrator</span><span>IA aplicada al diseño</span><span>Diseño de interacción</span>
           </div>
         </div>
         <div class="reveal">
           <div class="ct" data-i18n="ctEducation">Educación</div>
           <ul class="list">
-            <li><span data-i18n="edu1">UNIACC — Comunicador Audiovisual</span><em>1994–98</em></li>
-            <li><span data-i18n="edu2">Duoc UC — Diseño Gráfico Digital</span><em>1999–01</em></li>
-            <li><span data-i18n="edu3">IPLA — Productor de sistemas multimedia</span><em>2002–04</em></li>
+            <li><span data-i18n="edu1">UNIACC — Comunicador Audiovisual</span></li>
+            <li><span data-i18n="edu2">Duoc UC — Diseño Gráfico Digital</span></li>
+            <li><span data-i18n="edu3">Instituto Profesional La Araucana — Productor de sistemas multimedia</span></li>
+          </ul>
+          <div class="ct" style="margin-top:2rem;" data-i18n="ctLanguages">Idiomas</div>
+          <ul class="list">
+            <li><span data-i18n="lang1">Español</span><em data-i18n="lang1L">Nativo</em></li>
+            <li><span data-i18n="lang2">Inglés</span><em data-i18n="lang2L">Intermedio · lectura técnica avanzada</em></li>
           </ul>
         </div>
       </div>
@@ -921,10 +943,9 @@
       statYears: "Years", statSoftware: "Business software", statCert: "Certified",
       secProfile: "Profile",
       aboutBig: 'B2B software design, <span class="g">usable and clear.</span>',
-      about1: 'I’m a UX/UI designer with <strong>more than two decades</strong> of experience designing digital content and products for companies.',
-      about2: 'My career developed mainly at <strong>a business-software company</strong>, where I joined in 2005 as a graphic and web designer, working on the interfaces of ERP and Human Resources products, at a time when the UX role didn’t yet exist within the organization.',
-      about3: 'Starting in 2019 I began incorporating research, human-centered design and UX methodology into my work, formally taking on the role of <strong>UX/UI designer</strong> at the company and contributing to the evolution of complex products, scalable systems and data-driven dashboards.',
-      about4: 'My experience spans B2B, ERP, HCM and SaaS products, always focused on making complex systems easier to understand and helping people work more clearly and productively.',
+      about1: 'UX/UI Designer with <strong>7 years of specialization</strong> and <strong>13+ years of prior experience</strong> in digital, multimedia and web design.',
+      about2: 'Recent track record in <strong>enterprise management software, ERP and dashboards</strong>, across web, desktop and mobile. End-to-end involvement in the design of complex products, in collaboration with business and engineering, as part of remote corporate teams in Chile, Colombia and Spain.',
+      about3: 'Advanced use of <strong>Figma</strong>, tokens, variables, components and prototyping. I integrate AI tools (Figma AI, Claude Code) into the design process, under human judgment.',
       about5: 'I hold certifications from the <strong>Interaction Design Foundation (IxDF)</strong> in UX/UI, interaction design and UX management.',
       secSelected: "Selected work",
       metaRole: "Role", metaProduct: "Product", metaScope: "Scope", metaStatus: "Status",
@@ -938,8 +959,8 @@
       p1Sub: "From a legacy desktop module to a mobile experience inside the company's CRM. The most requested improvement from clients, designed end to end.",
       p1RoleV: "UX/UI Designer<br />Design decision lead", p1ProductV: "Enterprise CRM<br />Mobile App", p1ScopeV: "Research · UX · UI<br />Prototype",
       p1Problem: 'Approving sales orders meant being tied to a desktop, in a <strong>dense and slow</strong> module: cramped tables, horizontal scrolling and one-by-one approval. In a client survey, bringing this function to mobile was the <strong>#1 requested improvement</strong> — the company’s mobile CRM already existed, but didn’t include this key module.',
-      p1Process: 'I designed the module end to end, <strong>as the lead on all design decisions</strong>, starting from product-improvement research. I organized the mobile architecture around one question: <strong>what does the approver need to see to decide, and in what order.</strong> That’s how multiple approval, in-context credit status and the tabbed order detail were born.',
-      p1Result: 'It’s now <strong>built and in production</strong> inside the company’s Mobile CRM. It directly answered the most requested client improvement and saw <strong>strong adoption and frequent use</strong>.',
+      p1Process: 'The module was designed end to end, <strong>with ownership of the design decisions</strong>, starting from product-improvement research. The mobile architecture was organized around one question: <strong>what does the approver need to see to decide, and in what order.</strong> That’s how multiple approval, in-context credit status and the tabbed order detail were born.',
+      p1Result: 'It’s now <strong>built and in production</strong> inside the company’s Mobile CRM, used by more than 3,000 client companies. It directly answered the most requested client improvement and saw <strong>strong adoption and frequent use</strong>.',
       p1Alt1: "Mobile approval list", p1Alt2: "Customer credit status",
       p1FullCaseLabel: "Project 01 · Full case",
       p1CaseSub: "The complete redesign: from the legacy desktop module to the new mobile experience in the company's CRM.",
@@ -958,7 +979,7 @@
       p2Sub: "An HCM system designed from scratch to bring order, traceability and control to an employee's entire document lifecycle — and to the talent recruitment process.",
       p2RoleV: "Lead UX/UI Designer<br />(team of 3 designers)", p2ProductV: "Enterprise HCM<br />platform", p2ScopeV: "Research · UX · UI<br />Design System",
       p2Problem: 'Each employee’s document lifecycle —from hiring to offboarding— lived <strong>scattered, with no real traceability or control</strong>. It lacked order, accessibility and, above all, <strong>an audit trail for every stage</strong> to meet increasingly demanding standards and certifications.',
-      p2Process: 'I led the design of these two modules within an HCM team of <strong>3 designers</strong>, supported by an extended team of 4 people in <strong>daily sprints across Colombia, Spain and Chile</strong>, under corporate design direction. Every flow was validated directly with <strong>HR teams in all three countries</strong>.',
+      p2Process: 'Design of these two modules, as lead designer within an HCM team of <strong>3 designers</strong>, supported by an extended team of 4 people in <strong>daily sprints across Colombia, Spain and Chile</strong>, under corporate design direction. Every flow was validated directly with <strong>HR teams in all three countries</strong>.',
       p2Result: 'A <strong>4-stage model</strong> (Hiring, Onboarding, Employment, Offboarding) that organizes the entire document lifecycle, with full audit trail and traceability — plus a <strong>kanban-style recruitment pipeline</strong> that professionalizes hiring. Validated with HR teams in Colombia, Spain and Chile.',
       p2Alt1: "Document management dashboard",
       p2FullCaseLabel: "Project 02 · Full case",
@@ -997,16 +1018,25 @@
       p3ModalAria: "Full case: Sales CRM Mobile",
 
       secTrajectory: "Track record",
-      exp1Title: "UX/UI Designer", exp1Desc: "Design and prototyping in Figma, scalable design systems, data-intensive dashboards and simplification of complex flows in enterprise software (CRM, ERP, HCM, SaaS).",
-      exp2Title: "Senior Web &amp; Graphic Designer", exp2Desc: "Identity and web interface development for customer support and continuous improvement. Supported development in planning interfaces for management, ERP and HR systems.",
-      exp3Title: "Graphic and web designer", exp3Desc: "Graphic and web design for institutional projects and independent clients.",
-      exp4Title: "Multimedia designer", exp4Desc: "E-learning course design, virtual campus graphics and animations.",
+      exp1Title: "Senior UX/UI Designer — Grupo Softland",
+      exp1b1: "End-to-end redesign of <strong>Sales Order Approval</strong>: from a legacy desktop module to the CRM mobile app, used by more than 3,000 client companies. #1 improvement requested by clients; now in production, with strong adoption and frequent use.",
+      exp1b2: "<strong>HCM platform</strong> for document management and recruitment, as lead designer in a team of 3, with agile sprints across Chile, Colombia and Spain. Flows validated with HR teams in all three countries.",
+      exp1b3: "Team redesign of the <strong>Sales CRM Mobile</strong> app, including visual hierarchy and UX writing; prototype validated with users and stakeholders.",
+      exp1b4: "Figma components and libraries that bring consistency to ERP, CRM and HCM products, and data-dense dashboards.",
+      exp1b5: "Close work with engineering and product, including handoff (specs, states and prototypes).",
+      exp2Title: "Graphic &amp; Web Designer — Softland Chile",
+      exp2b1: "Graphic components for ERP and HR module interfaces, supporting engineering in their visual planning, before a UX role existed at the company.",
+      exp2b2: "Branding, website maintenance, email marketing and marketing materials for the company and its products.",
+      expPrior: "Earlier experience",
+      exp3Title: "Graphic &amp; Web Designer — SENCE", exp3Desc: "Graphic and web design for institutional projects and independent clients.",
+      exp4Title: "Multimedia Designer — Telefónica Chile", exp4Desc: "E-learning courses, virtual campus graphics and animations.",
 
       skillsTitle: "Tools &amp; Training", secCapabilities: "Capabilities",
       ctSpecialties: "Specialties",
-      tagsList: '<span>UX/UI Design</span><span>Figma</span><span>Prototyping</span><span>Design Systems</span><span>Data-Intensive Dashboards</span><span>B2B Flows</span><span>Mobile Design</span><span>POS Systems</span><span>AI Applied to Design</span><span>Interaction Design</span>',
+      tagsList: '<span>UX/UI Design</span><span>Figma</span><span>Prototyping</span><span>Design systems</span><span>Variables &amp; tokens</span><span>Components</span><span>Data-Intensive Dashboards</span><span>B2B Flows</span><span>Mobile &amp; responsive design</span><span>UX writing</span><span>Information architecture</span><span>Usability testing</span><span>Agile methods</span><span>Developer handoff</span><span>Photoshop</span><span>Illustrator</span><span>AI Applied to Design</span><span>Interaction Design</span>',
       ctEducation: "Education",
-      edu1: "UNIACC — Audiovisual Communications", edu2: "Duoc UC — Digital Graphic Design", edu3: "IPLA — Multimedia Systems Production",
+      edu1: "UNIACC — Audiovisual Communications", edu2: "Duoc UC — Digital Graphic Design", edu3: "Instituto Profesional La Araucana — Multimedia Systems Production",
+      ctLanguages: "Languages", lang1: "Spanish", lang1L: "Native", lang2: "English", lang2L: "Intermediate · advanced technical reading",
 
       ctCertifications: "Certifications", certsCountLabel: "Certifications<br />2022 — 2026",
 
