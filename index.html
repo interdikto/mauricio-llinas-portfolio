@@ -404,7 +404,7 @@
 
     /* ---------- HERO ---------- */
     .hero2 { margin: calc(var(--nav-h) * -0.55) var(--side) 0; padding-top: calc(var(--nav-h) * .55); border-radius: var(--r-xl); background: #E0E0E0; position: relative; overflow: hidden; min-height: min(88svh, 820px); display: flex; }
-    .hero2-grid { width: 100%; display: grid; grid-template-columns: 1.08fr .92fr; align-items: stretch; }
+    .hero2-grid { width: 100%; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); align-items: stretch; }
     .hero2-copy { align-self: center; padding: clamp(5.5rem, 13vh, 8rem) 0 clamp(2.4rem, 6vh, 4rem); position: relative; z-index: 2; }
     .hero2-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: clamp(1.2rem, 3vh, 2rem); }
     .hero2-tags span { display: inline-flex; align-items: center; gap: .5rem; font-size: .76rem; font-weight: 600; background: rgba(255,255,255,.72); padding: .45rem .85rem; border-radius: 999px; color: var(--ink-2); }
@@ -423,7 +423,7 @@
     .hero2-stats .l { font-size: .74rem; color: var(--grey-2); margin-top: .35rem; }
     .hero2-photo { position: relative; display: flex; align-items: flex-end; justify-content: flex-end; flex: none; }
     .hero2-photo img {
-      width: min(100%, 354px); height: auto; display: block; margin-right: clamp(1rem, 6vw, 6rem);
+      width: min(354px, 36vw); max-width: none; height: auto; display: block; margin-right: clamp(1rem, 6vw, 6rem);
       -webkit-mask-image: linear-gradient(to right, transparent 0, #000 26%, #000 80%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 16%);
       -webkit-mask-composite: source-in;
       mask-image: linear-gradient(to right, transparent 0, #000 26%, #000 80%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 16%);
